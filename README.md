@@ -8,12 +8,14 @@ A provocative prototype for a design thinking course. Visitors scan a QR code, a
 - `join.html` is the phone page the QR code opens. Visitors enter their name, daily screen time (with help for iPhone and Android), top app, books read and an optional feeling.
 - `config.js` holds the Supabase address and publishable key. Both pages use it.
 - `qrcode.js` is the QR code generator (MIT licence, Kazuhiko Arase).
+- `fonts.css` and `fonts/` hold the typefaces (Archivo and IBM Plex Mono, SIL Open Font License), so visitors' browsers don't contact Google.
 
 ## Database (Supabase)
 
-The queue and leaderboard live in one table, `entries`. To set it up in a new Supabase project, run this in **SQL Editor**:
+Use a project in an EU region (for example Central EU, Frankfurt). In the project's **SQL Editor**, run this once:
 
 ```sql
+-- visitors in the queue and on the leaderboard
 create table entries (
   id bigint generated always as identity primary key,
   created_at timestamptz default now(),
@@ -28,15 +30,38 @@ alter table entries enable row level security;
 create policy "read"   on entries for select using (true);
 create policy "join"   on entries for insert with check (status = 'waiting');
 create policy "played" on entries for update using (true) with check (status in ('playing','played'));
+
+-- anonymous research tally: no names, not readable with the public key
+create table tally (
+  id bigint generated always as identity primary key,
+  day date default current_date,
+  app text, daily numeric, books int, feel text
+);
+alter table tally enable row level security;
+
+-- what the public key may do: only the columns the pages need
 grant usage on schema public to anon;
-grant select, insert, update on public.entries to anon;
+grant select (id, name, daily, app, books, feel, status) on entries to anon;
+grant insert (name, daily, app, books, feel) on entries to anon;
+grant update (status) on entries to anon;
+
+-- after a story: copy books and feeling into the tally, then remove them from the entry
+create or replace function finish_entry(eid bigint) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into tally (app, daily, books, feel)
+    select app, daily, books, feel from entries where id = eid and status <> 'played';
+  update entries set status = 'played', books = null, feel = null where id = eid;
+end $$;
+revoke all on function finish_entry(bigint) from public;
+grant execute on function finish_entry(bigint) to anon;
 ```
 
-The two `grant` lines matter: newer Supabase projects don't give the public key access to tables made with SQL, and without them the screen shows "Can't reach the queue".
-
-Each row goes `waiting` → `playing` → `played`. To get the results as a spreadsheet, open **Table Editor → entries** and choose **Export → CSV**.
-
-To clear the board before an event, run `delete from entries;` in the SQL Editor.
+What this means:
+- The public key in `config.js` can read only name, hours, app and queue status of finished visitors. Books and feeling exist only while someone waits in line.
+- The `tally` table holds books and feeling without names. Only you can see it, in **Table Editor → tally**.
+- To export results, open a table in **Table Editor** and choose **Export → CSV**.
+- After the exhibition, delete everything with `delete from entries; delete from tally;`.
 
 ## Hosting (GitHub Pages)
 

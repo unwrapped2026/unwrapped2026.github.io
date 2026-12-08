@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Your Year Unwrapped</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
 <style>
 /* VOICE occasion: a cheerful year-end celebration that quietly turns on itself
    IDEA a year-end story reel, crossed with a topographic map and a supermarket receipt
@@ -836,6 +834,9 @@ const CFG=window.UNWRAP_CONFIG||{};
 const sb=(path,opt={})=>fetch(CFG.url+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({apikey:CFG.key,'Content-Type':'application/json'},opt.headers||{})}))
   .then(async r=>{const t=await r.text();if(!r.ok)throw new Error(r.status+' '+t);return t?JSON.parse(t):null});
 const hoursOf=r=>Math.round(+r.daily*365);
+/* after a story: the database moves books and feeling into an anonymous tally and removes them from the entry */
+const markPlayed=id=>sb('rpc/finish_entry',{method:'POST',body:JSON.stringify({eid:id})})
+  .catch(()=>sb('entries?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'played'})})).catch(()=>{});
 function renderBoard(rows,note){
   const list=$('#blist'),sub=$('#bsub');if(!list)return;
   rows=rows.filter(r=>r&&typeof r.name==='string'&&isFinite(+r.hours)).sort((a,b)=>b.hours-a.hours);
@@ -855,7 +856,7 @@ async function saveAndLoad(){
   }
   if(KIOSK&&playing){
     myId=playing.id;
-    try{await sb('entries?id=eq.'+playing.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'played'})})}catch(err){}
+    await markPlayed(playing.id);
     try{
       const rows=await sb('entries?select=id,name,daily,app&or=(status.eq.played,id.eq.'+playing.id+')&order=daily.desc&limit=500');
       renderBoard(rows.map(r=>({id:r.id,name:r.name,app:r.app,hours:hoursOf(r)})));
@@ -947,7 +948,7 @@ document.addEventListener('keydown',e=>{
 $('#close').addEventListener('click',()=>{
   if(!KIOSK){closeStory();return}
   /* on the big screen: end this story, mark it as seen, and go back to the waiting screen */
-  if(playing)sb('entries?id=eq.'+playing.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'played'})}).catch(()=>{});
+  if(playing)markPlayed(playing.id);
   closeStory();playing=null;demo=false;ending=false;idleSince=Date.now();poll();
 });
 $('#snd').addEventListener('click',e=>{AU.on=!AU.on;const b=e.currentTarget;b.textContent=AU.on?'Sound on':'Sound off';b.setAttribute('aria-pressed',AU.on);if(AU.on)auStart();setVol()});
