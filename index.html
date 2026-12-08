@@ -277,10 +277,12 @@ canvas#topo{transition:opacity .3s}
 .kiosk #close{display:none}
 .quote{font-size:calc(clamp(40px,4.6vw,76px)*var(--fs,1));font-weight:900;line-height:1;letter-spacing:-.03em;font-variation-settings:"wdth" 112;max-width:20ch;margin:18px auto 0}
 /* corner badge during stories: anyone walking by can join */
-.joinbadge{display:none;position:absolute;right:max(7vw,48px);bottom:5vh;z-index:6;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:22px;background:#0b0b0dd9;border:1.5px solid #2c2c31;color:#f4f1ea;text-shadow:none;pointer-events:none}
+.joinbadge{display:none;position:absolute;right:max(3vw,24px);bottom:3vh;z-index:6;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:22px;background:#0b0b0dd9;border:1.5px solid #2c2c31;color:#f4f1ea;text-shadow:none;pointer-events:none}
 .kiosk #story.open .joinbadge{display:flex}
 .kiosk #story.open.onlast .joinbadge{display:none}
-.joinbadge .q{width:clamp(96px,8vw,140px);aspect-ratio:1;background:#f4f1ea;border-radius:12px;padding:7px}
+/* keep the bottom strip free for the badge so it never covers a slide */
+.kiosk.desk #story.open:not(.onlast) .slide{padding-bottom:calc(3vh + clamp(96px,5.5vw + 24px,120px) + 16px)}
+.joinbadge .q{width:clamp(72px,5.5vw,96px);aspect-ratio:1;background:#f4f1ea;border-radius:12px;padding:7px}
 .joinbadge .q svg{width:100%;height:100%;display:block}
 .joinbadge p{margin:0;font-size:clamp(15px,1.2vw,20px);line-height:1.25}
 .joinbadge b{display:block;white-space:nowrap;color:var(--lime);font-size:clamp(20px,1.7vw,28px);font-weight:900;font-variation-settings:"wdth" 112}
@@ -330,7 +332,7 @@ canvas#topo{transition:opacity .3s}
   <section class="view" id="attract" aria-live="polite">
     <div class="atl">
       <h1>Your 2026,<span>unwrapped.</span></h1>
-      <p class="lede">Your year on the phone: the good, the weird and the forgettable. On this screen.</p>
+      <p class="lede">Your year on the phone: the good, the weird and the forgettable.</p>
       <div class="qrbox"><div class="qr" id="qr"></div><p><b>Scan to join</b></p></div>
     </div>
     <div class="atr">
@@ -630,7 +632,7 @@ function build(d){
   const km=Math.round(d.year*d.mPerH/1000),CITIES=[['Baden',30],['Wiener Neustadt',50],['St. Pölten',65],['Bratislava',80],['Brno',140],['Linz',185],['Graz',200],['Budapest',245],['Salzburg',300],['Prague',330],['Zagreb',370],['Ljubljana',380],['Munich',435],['Venice',600]];
   /* the city whose road distance from Vienna is closest to the thumb distance */
   const city=CITIES.reduce((a,c)=>Math.abs(c[1]-km)<Math.abs(a[1]-km)?c:a);
-  const dist=km<20?`That's ${nf(km/.105)} football pitches.`:`About Vienna to ${city[0]} (${city[1]} km).`;
+  const dist=km<20?`That's ${nf(km/.105)} football pitches.`:`About Vienna to ${city[0]}, ${city[1]} km.`;
   const P1=7000,P2=13500; /* persona: intro until P1, shuffle until P2, then reveal */
   const STEPS=[];{let c=0,iv=180;while(c<P2-P1-900){STEPS.push(c);c+=iv;iv*=1.06}}
   const FL=['#0b0b0d','#1d0b22','#0b1638','#26090f','#0b2016','#1d1a0b'];
