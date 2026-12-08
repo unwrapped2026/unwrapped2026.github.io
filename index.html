@@ -632,7 +632,7 @@ function build(d){
   const km=Math.round(d.year*d.mPerH/1000),CITIES=[['Baden',30],['Wiener Neustadt',50],['St. Pölten',65],['Bratislava',80],['Brno',140],['Linz',185],['Graz',200],['Budapest',245],['Salzburg',300],['Prague',330],['Zagreb',370],['Ljubljana',380],['Munich',435],['Venice',600]];
   /* the city whose road distance from Vienna is closest to the thumb distance */
   const city=CITIES.reduce((a,c)=>Math.abs(c[1]-km)<Math.abs(a[1]-km)?c:a);
-  const dist=km<20?`That's ${nf(km/.105)} football pitches.`:`About Vienna to ${city[0]}, ${city[1]} km.`;
+  const dist=km<20?`That's ${nf(km/.105)} football pitches.`:`About Vienna to ${city[0]}.`;
   const P1=7000,P2=13500; /* persona: intro until P1, shuffle until P2, then reveal */
   const STEPS=[];{let c=0,iv=180;while(c<P2-P1-900){STEPS.push(c);c+=iv;iv*=1.06}}
   const FL=['#0b0b0d','#1d0b22','#0b1638','#26090f','#0b2016','#1d1a0b'];
@@ -653,7 +653,7 @@ function build(d){
       <div class="rv1"><h2 class="h">${N}, we looked at every scroll of your year.</h2><p class="p">Time to find out who you really are online.</p></div>
       <div class="rv2"><p class="k">Your scroll persona is</p><div class="shuf">...</div></div>
       <div class="rv3"><p class="k" style="--i:0">Your scroll persona</p><h2 class="pname" style="--i:1">${pr[0]}</h2><p class="p" style="--i:2">${pr[1]}</p>
-        <div class="traits" style="--i:3"><div><span>Habitat</span><b>${A}, ${d.day}s ${d.peak}</b></div><div><span>Superpower</span><b>${pr[2]}</b></div><div><span>Thumb distance</span><b>${nf(km)} km. ${dist}</b></div></div></div>
+        <div class="traits" style="--i:3"><div><span>Habitat</span><b>${A}, ${d.day}s ${d.peak}</b></div><div><span>Superpower</span><b>${pr[2]}</b></div><div><span>Thumb distance</span><b>${dist}</b></div></div></div>
     </div>`});
   }
   S.push({auto:1,min:9000,v:'B',bg:'#0b0b0d',ink:'#c8f03c',glow:1,scene:{hor:.82,amp:.14,sun:'#c8f03c'},html:`
@@ -851,7 +851,9 @@ const attractEl=$('#attract'),played=new Set();
 function showAttract(on){attractEl.classList.toggle('show',KIOSK&&on)}
 function makeQR(){
   const el=$('#qr');if(!el||typeof qrcode!=='function')return;
-  const u=new URL('join.html',location.href);u.search='';u.hash='';
+  /* phone page address: from config.js, or next to this page (also when opened without a trailing slash) */
+  let base=location.origin+location.pathname;if(!/\/$/.test(base)&&!/\.html?$/i.test(base))base+='/';
+  const u=CFG.joinUrl?new URL(CFG.joinUrl):new URL('join.html',base);if(!CFG.joinUrl){u.search='';u.hash=''}
   const q=qrcode(0,'M');q.addData(u.href);q.make();el.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});const e2=$('#qr2');if(e2)e2.innerHTML=el.innerHTML;
   el.title=u.href;
 }
