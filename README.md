@@ -28,7 +28,11 @@ alter table entries enable row level security;
 create policy "read"   on entries for select using (true);
 create policy "join"   on entries for insert with check (status = 'waiting');
 create policy "played" on entries for update using (true) with check (status in ('playing','played'));
+grant usage on schema public to anon;
+grant select, insert, update on public.entries to anon;
 ```
+
+The two `grant` lines matter: newer Supabase projects don't give the public key access to tables made with SQL, and without them the screen shows "Can't reach the queue".
 
 Each row goes `waiting` → `playing` → `played`. To get the results as a spreadsheet, open **Table Editor → entries** and choose **Export → CSV**.
 
