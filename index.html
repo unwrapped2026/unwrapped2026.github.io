@@ -292,8 +292,11 @@ canvas#topo{transition:opacity .3s}
 /* ---------- semester grid ---------- */
 .ects{display:grid;grid-template-columns:repeat(30,1fr);gap:clamp(3px,.35vw,6px);margin:34px 0 18px;max-width:min(100%,1100px)}
 .ects i{aspect-ratio:1;border-radius:4px;background:#26262b}
-.ects i.on{background:var(--lime)}
-.slide.on .ects i.on{animation:pop .5s var(--ease) both;animation-delay:calc(var(--k) + .9s)}
+/* every square starts gray; the hours you spent fill in one by one */
+.ects i.on{background:#26262b}
+.slide.on .ects i.on{animation:fillc .4s var(--ease) both;animation-delay:calc(var(--k)*1.6 + 1.4s)}
+@keyframes fillc{0%{background:#26262b;transform:scale(1)}50%{transform:scale(1.25)}100%{background:var(--lime);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.slide.on .ects i.on{animation:none;background:var(--lime)}}
 @keyframes pop{from{transform:scale(0);opacity:0}}
 /* ---------- books vs reels ---------- */
 .bvr{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:end;width:100%;max-width:none!important}
