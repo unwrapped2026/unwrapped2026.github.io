@@ -42,7 +42,7 @@ To clear the board before an event, run `delete from entries;` in the SQL Editor
 
 1. On GitHub, open the repo's **Settings → Pages**.
 2. Under "Build and deployment", choose **Deploy from a branch**, then branch **main** and folder **/ (root)**, and save.
-3. After a minute, the site is at `https://unwrapped2026.github.io/unwrapped/`.
+3. After a minute, the site is at `https://unwrapped2026.github.io/`.
 
 The QR code's target is set in `config.js` (`joinUrl`). Change it there if the site ever moves.
 
@@ -50,7 +50,7 @@ GitHub Pages works on public repos with a free account. A private repo needs Git
 
 ## Running the screen
 
-Open `https://unwrapped2026.github.io/unwrapped/` on the computer connected to the monitor and make it full screen (F11 on Windows, Ctrl+Cmd+F on Mac).
+Open `https://unwrapped2026.github.io/` on the computer connected to the monitor and make it full screen (F11 on Windows, Ctrl+Cmd+F on Mac).
 
 - **Sound:** browsers only play sound after one click. Click anywhere once with a mouse after opening the page. To skip that, start Chrome with `--autoplay-policy=no-user-gesture-required`. For a full kiosk, also add `--kiosk`.
 - **No keyboard needed:** the screen polls the queue every 3 seconds, calls up the next person by name with a 5 second countdown, plays their story, saves them to the leaderboard and moves on.
