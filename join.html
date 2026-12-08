@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>Join the queue · 2026 unwrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f4f1ea;--dk:#0b0b0d;--pink:#ff3d8b;--blue:#2b4bff;--lime:#c8f03c;--tan:#ff6a2b;--lil:#b7a4ff;--ease:cubic-bezier(.2,.9,.1,1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--dk);color:var(--ink);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100svh;position:relative;overflow-x:hidden}
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45}
+.bg i:nth-child(1){width:70vw;height:70vw;background:var(--pink);left:-25vw;top:-20vw}
+.bg i:nth-child(2){width:80vw;height:80vw;background:var(--blue);right:-35vw;bottom:-30vw;opacity:.35}
+.grain{position:fixed;inset:-50%;pointer-events:none;opacity:.09;z-index:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:22px}
+h1{font-size:clamp(44px,13vw,60px);line-height:.92;letter-spacing:-.035em;font-weight:900;font-variation-settings:"wdth" 118;margin:10px 0 0}
+h1 span{display:block;font-weight:300;font-variation-settings:"wdth" 70}
+.lede{margin:0;color:#c9c5bd;font-size:17px;line-height:1.4}
+.field{display:flex;flex-direction:column;gap:10px}
+label,.lab{font-size:14px;font-weight:700;letter-spacing:.02em;color:#d9d5cc}
+.opt{font-weight:400;color:#8d8981}
+input[type=text],input[type=number]{width:100%;min-height:54px;border-radius:16px;border:1.5px solid #3a3a40;background:#141417;color:var(--ink);font:inherit;font-size:19px;padding:0 16px}
+input:focus-visible,button:focus-visible{outline:2.5px solid var(--lime);outline-offset:2px}
+.hrs{display:flex;justify-content:space-between;align-items:baseline}
+.hrs b{font-size:28px;font-weight:900;font-variation-settings:"wdth" 112;color:var(--lime)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--lime) var(--p,40%),#2c2c31 var(--p,40%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--lime) var(--p,40%),#2c2c31 var(--p,40%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--ink);margin-top:-11px;border:0}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--ink);border:0}
+details{background:#141417cc;border:1.5px solid #2c2c31;border-radius:18px;padding:0 16px}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--lil);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';margin-left:auto;font-size:22px}
+details[open] summary::after{content:'–'}
+.tabs{display:flex;gap:8px;margin:2px 0 12px}
+.how{display:none;margin:0 0 16px;padding-left:20px;line-height:1.5;color:#d9d5cc}
+.how.on{display:block}
+.how li{margin:4px 0}
+.how b{color:var(--ink)}
+.tip{margin:0 0 14px;font-size:14px;color:#8d8981;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #3a3a40;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--dk);border-color:var(--ink);font-weight:700}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:54px;height:54px;border-radius:50%;border:1.5px solid #3a3a40;background:#141417;color:var(--ink);font-size:26px;cursor:pointer}
+.step output{min-width:3ch;text-align:center;font-size:30px;font-weight:900;font-variation-settings:"wdth" 112}
+.step small{color:#8d8981;font-size:14px}
+.go{min-height:60px;border:0;border-radius:99px;background:var(--lime);color:var(--dk);font:inherit;font-size:20px;font-weight:800;font-variation-settings:"wdth" 112;cursor:pointer;transition:transform .2s var(--ease)}
+.go:active{transform:scale(.97)}
+.go[disabled]{opacity:.5}
+.err{margin:0;color:#ff8a80;font-size:15px;min-height:1em}
+.note{font-size:13px;color:#8d8981;margin:0;text-align:center}
+#done{display:none;min-height:80svh;flex-direction:column;justify-content:center;gap:18px;text-align:center}
+#done.on{display:flex}
+#done .k{margin:0;font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lil)}
+#done .big{font-size:clamp(90px,34vw,160px);font-weight:900;line-height:.85;letter-spacing:-.05em;font-variation-settings:"wdth" 120;color:var(--lime);margin:0}
+#done h2{font-size:30px;line-height:1.05;margin:0;font-weight:900;font-variation-settings:"wdth" 112}
+#done p{margin:0;color:#c9c5bd;font-size:17px;line-height:1.4}
+#done .again{align-self:center;margin-top:14px;background:transparent;border:1.5px solid #3a3a40;color:var(--ink);border-radius:99px;min-height:48px;padding:0 22px;font:inherit;cursor:pointer}
+.live #done .big{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.live #done .big{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i></div><div class="grain"></div>
+<main>
+  <form id="form" novalidate>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <h1>Your 2026,<span>unwrapped.</span></h1>
+      <p class="lede">Answer three quick questions. Then watch your year on the big screen.</p>
+
+      <div class="field"><label for="nm">First name</label><input type="text" id="nm" autocomplete="given-name" maxlength="20" required></div>
+
+      <div class="field">
+        <div class="hrs"><label for="hr" class="lab">Average screen time per day</label><b id="hrv">4 h</b></div>
+        <input type="range" id="hr" min="0.5" max="12" step="0.25" value="4">
+        <details id="help">
+          <summary>Where do I find this?</summary>
+          <div class="tabs" role="tablist">
+            <button type="button" class="chip" data-os="ios" aria-pressed="true">iPhone</button>
+            <button type="button" class="chip" data-os="android" aria-pressed="false">Android</button>
+          </div>
+          <ol class="how on" data-os="ios">
+            <li>Open <b>Settings</b>.</li>
+            <li>Tap <b>Screen Time</b>.</li>
+            <li>Tap <b>See All App &amp; Website Activity</b>.</li>
+            <li>Switch to <b>Week</b>. The <b>daily average</b> is at the top.</li>
+          </ol>
+          <ol class="how" data-os="android">
+            <li>Open <b>Settings</b>.</li>
+            <li>Tap <b>Digital Wellbeing &amp; parental controls</b>. On some phones it's under <b>Apps</b> or <b>Battery</b>.</li>
+            <li>The chart shows <b>today's screen time</b>. Tap it to see other days.</li>
+            <li>Estimate a typical day from the last few days.</li>
+          </ol>
+          <p class="tip">Can't find it or switched it off? A good guess is fine.</p>
+        </details>
+      </div>
+
+      <div class="field"><span class="lab">Most used app</span><div class="chips" id="apps"></div></div>
+
+      <div class="field">
+        <span class="lab">Books you read this year <span class="opt">(for fun, roughly)</span></span>
+        <div class="step"><button type="button" id="bm" aria-label="One less">−</button><output id="bv" aria-live="polite">0</output><button type="button" id="bp" aria-label="One more">+</button><small id="bs">books</small></div>
+      </div>
+
+      <div class="field"><span class="lab">How do you feel about your screen time? <span class="opt">(optional)</span></span>
+        <div class="chips" id="feel">
+          <button type="button" class="chip" data-f="yes" aria-pressed="false">Pretty good</button>
+          <button type="button" class="chip" data-f="some" aria-pressed="false">Mixed</button>
+          <button type="button" class="chip" data-f="no" aria-pressed="false">I'd change some of it</button>
+        </div>
+      </div>
+
+      <p class="err" id="err" role="alert"></p>
+      <button class="go" id="go" type="submit">Join the queue</button>
+      <p class="note">Prototype for a design study. All numbers on screen are made up from your answers. Your first name and answers appear on the shared screen and leaderboard.</p>
+    </div>
+  </form>
+
+  <section id="done" aria-live="polite">
+    <p class="k" id="dk">You're in line</p>
+    <p class="big" id="dbig">#1</p>
+    <h2 id="dh">Keep an eye on the big screen.</h2>
+    <p id="dp">We'll show your name right before your year starts.</p>
+    <button type="button" class="again" id="again" hidden>Unwrap someone else</button>
+  </section>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const CFG=window.UNWRAP_CONFIG||{};
+const sb=(path,opt={})=>fetch(CFG.url+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({apikey:CFG.key,'Content-Type':'application/json'},opt.headers||{})}))
+  .then(async r=>{const t=await r.text();if(!r.ok)throw new Error(r.status+' '+t);return t?JSON.parse(t):null});
+const APPS=['Instagram','TikTok','YouTube','Snapchat','X','Reddit'];
+const st={h:4,app:'',books:0,feel:null};
+
+/* hours */
+const hr=$('#hr'),fmtH=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return H?(M?`${H} h ${String(M).padStart(2,'0')}`:`${H} h`):`${M} min`};
+const syncHr=()=>{st.h=+hr.value;$('#hrv').textContent=fmtH(st.h);hr.style.setProperty('--p',((st.h-.5)/11.5*100)+'%')};
+hr.addEventListener('input',syncHr);syncHr();
+/* help tabs: open the right phone first */
+const isAndroid=/android/i.test(navigator.userAgent);
+const setOS=os=>{document.querySelectorAll('[data-os]').forEach(e=>{if(e.classList.contains('chip'))e.setAttribute('aria-pressed',e.dataset.os===os);else e.classList.toggle('on',e.dataset.os===os)})};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-os]');if(b)setOS(b.dataset.os)});
+setOS(isAndroid?'android':'ios');
+/* apps */
+const appsEl=$('#apps');
+appsEl.innerHTML=APPS.map(a=>`<button type="button" class="chip" data-a="${a}" aria-pressed="false">${a}</button>`).join('');
+appsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.app=b.dataset.a;appsEl.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+/* books */
+const setB=n=>{st.books=Math.max(0,Math.min(99,n));$('#bv').textContent=st.books;$('#bs').textContent=st.books===1?'book':'books'};
+$('#bm').addEventListener('click',()=>setB(st.books-1));$('#bp').addEventListener('click',()=>setB(st.books+1));
+/* feel */
+$('#feel').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';st.feel=on?b.dataset.f:null;$('#feel').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',on&&c===b))});
+
+/* submit */
+let myId=null,pollT=0;
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('#err');err.textContent='';
+  const name=$('#nm').value.trim();
+  if(!name){err.textContent='Add your first name.';$('#nm').focus();return}
+  if(!st.app){err.textContent='Pick your most used app.';return}
+  const go=$('#go');go.disabled=true;go.textContent='Joining...';
+  try{
+    const rows=await sb('entries',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({name:name.slice(0,20),daily:st.h,app:st.app,books:st.books,feel:st.feel})});
+    myId=rows[0].id;try{localStorage.setItem('unwrap-me',String(myId))}catch(_){}
+    showDone();
+  }catch(x){err.textContent='Couldn\'t join right now. Check your internet and try again.';}
+  go.disabled=false;go.textContent='Join the queue';
+});
+function showDone(){$('#form').style.display='none';$('#done').classList.add('on');scrollTo(0,0);track()}
+async function track(){
+  clearTimeout(pollT);
+  try{
+    const me=(await sb('entries?select=id,name,status&id=eq.'+myId))[0];
+    if(!me){reset();return}
+    if(me.status==='waiting'){
+      const ahead=await sb('entries?select=id&status=in.(waiting,playing)&id=lt.'+myId);
+      const n=ahead.length+1;document.body.classList.toggle('live',n<=1);
+      $('#dk').textContent='You\'re in line';$('#dbig').textContent='#'+n;
+      $('#dh').textContent=n<=1?'You\'re next. Look up!':'Keep an eye on the big screen.';
+      $('#dp').textContent=n<=1?'Your year starts as soon as the current one ends.':`${n-1} ${n===2?'person is':'people are'} ahead of you. We'll show your name right before your year starts.`;
+    }else if(me.status==='playing'){
+      document.body.classList.add('live');$('#dk').textContent='Now playing';$('#dbig').textContent='▶';
+      $('#dh').textContent=`It's your year, ${me.name}.`;$('#dp').textContent='Eyes on the big screen.';
+    }else{
+      document.body.classList.remove('live');$('#dk').textContent='That was your 2026';$('#dbig').textContent='✓';
+      $('#dh').textContent='Thanks for watching.';$('#dp').textContent='Maybe check your screen time again next month?';$('#again').hidden=false;
+      try{localStorage.removeItem('unwrap-me')}catch(_){}
+      return;
+    }
+  }catch(x){}
+  pollT=setTimeout(track,4000);
+}
+function reset(){clearTimeout(pollT);myId=null;try{localStorage.removeItem('unwrap-me')}catch(_){}
+  $('#done').classList.remove('on');$('#again').hidden=true;document.body.classList.remove('live');$('#form').style.display='';$('#nm').value='';}
+$('#again').addEventListener('click',reset);
+/* came back to the page while still in line */
+try{const id=+localStorage.getItem('unwrap-me');if(id){myId=id;showDone()}}catch(_){}
+}
+</script>
+</body>
+</html>

@@ -244,6 +244,69 @@ canvas#topo{transition:opacity .3s}
 .desk #story.first .hint{display:block}
 .hint{display:none;position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:calc(13px*var(--fs,1)*var(--ds,1));opacity:.55;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.rays,.hot .shuf{animation:none}.ph3 .burst i{animation:none}.conf i{animation:none}.slide.flip .pr{animation:none;visibility:hidden}.r2{opacity:1;transform:none}.slide.flip .r2{animation:none}.slide.on .r,.slide.on .rcpt{animation:none;opacity:1;transform:none}.r{opacity:1;transform:none}.blob{animation:none}.track b{transition:none}}
+
+/* ---------- kiosk: waiting screen ---------- */
+#attract{display:none;padding:7vh 7vw;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5vw;align-items:stretch}
+.kiosk #attract.show{display:grid}
+.atl{display:flex;flex-direction:column;justify-content:center;gap:28px;min-height:0}
+.atl h1{font-size:clamp(64px,7.4vw,128px);line-height:.9;letter-spacing:-.04em;font-weight:900;font-variation-settings:"wdth" 118;margin:0}
+.atl h1 span{display:block;font-weight:300;font-variation-settings:"wdth" 70}
+.atl .lede{font-size:clamp(20px,1.7vw,28px);max-width:26ch;color:#d9d5cc}
+.qrbox{display:flex;align-items:center;gap:28px}
+.qr{width:clamp(180px,15vw,260px);aspect-ratio:1;background:#f4f1ea;border-radius:24px;padding:14px;box-shadow:0 0 0 6px #c8f03c33,0 0 80px #c8f03c55;animation:qrp 2.4s ease-in-out infinite}
+.qr svg,.qr img{width:100%;height:100%;display:block}
+@keyframes qrp{50%{box-shadow:0 0 0 12px #c8f03c22,0 0 120px #c8f03c77}}
+.qrbox p{margin:0;font-size:clamp(18px,1.4vw,24px);line-height:1.35;max-width:16ch}
+.qrbox p b{display:block;font-size:clamp(28px,2.4vw,40px);font-weight:900;color:var(--lime);font-variation-settings:"wdth" 112}
+.atr{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;min-height:0}
+#attract .board h3{font-size:clamp(26px,2.2vw,36px)}
+#attract .board li{font-size:clamp(17px,1.35vw,22px);padding:12px 8px}
+#attract .board ol{max-height:none;overflow:hidden}
+#qlist li:first-child{color:var(--lime)}
+#qlist .empty,#alist .empty{color:#8d8981;border-top:1px solid #26262b;padding:14px 8px;font-size:clamp(16px,1.2vw,20px)}
+.status{position:absolute;left:7vw;bottom:3vh;margin:0;font-size:15px;color:#8d8981}
+.status.err{color:#ff8a80}
+.callup{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#0b0b0df2;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;z-index:5}
+.callup.on{opacity:1;visibility:visible}
+.callup .k{font-size:clamp(20px,1.8vw,30px)}
+.cname{font-size:clamp(90px,13vw,230px);font-weight:900;letter-spacing:-.045em;line-height:.9;font-variation-settings:"wdth" 120;color:var(--lime);margin:18px 0 28px;max-width:90vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.callup.on .cname{animation:rise 1s var(--ease) both}
+.callup .p{font-size:clamp(20px,1.8vw,30px)}
+.callup .p b{display:inline-block;min-width:1.2ch;color:var(--lime)}
+.kiosk #close{display:none}
+.kiosk.idle,.kiosk.idle *{cursor:none!important}
+.nxt{margin:26px 0 0;font-size:clamp(18px,1.5vw,24px);color:var(--lime);font-weight:700}
+/* ---------- semester grid ---------- */
+.ects{display:grid;grid-template-columns:repeat(30,1fr);gap:clamp(3px,.35vw,6px);margin:34px 0 18px;max-width:min(100%,1100px)}
+.ects i{aspect-ratio:1;border-radius:4px;background:#26262b}
+.ects i.on{background:var(--lime)}
+.slide.on .ects i.on{animation:pop .5s var(--ease) both;animation-delay:calc(var(--k) + .9s)}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+/* ---------- books vs reels ---------- */
+.bvr{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:end;width:100%;max-width:none!important}
+.bvt{align-self:center}
+.cols{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:end}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-height:0}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;width:min(100%,220px)}
+.stack i{display:block;height:clamp(8px,1.1vh,14px);width:var(--w);background:var(--c);border-radius:3px;margin-top:3px}
+.slide.on .stack i{animation:drop .5s var(--ease) both;animation-delay:calc(var(--k) + 1s)}
+@keyframes drop{from{transform:translateY(-60vh);opacity:0}}
+.stack .none{font-size:15px;color:#8d8981;padding:8px 0}
+.tower{width:min(100%,220px);display:flex;align-items:flex-end;justify-content:center}
+.tower b{display:block;width:100%;height:0;border-radius:6px 6px 3px 3px;background:repeating-linear-gradient(0deg,#ff3d8b 0 6px,#0b0b0d 6px 8px,#2b4bff 8px 14px,#0b0b0d 14px 16px,#c8f03c 16px 22px,#0b0b0d 22px 24px,#ff6a2b 24px 30px,#0b0b0d 30px 32px,#b7a4ff 32px 38px,#0b0b0d 38px 40px);transition:height 6s cubic-bezier(.5,0,.2,1) 2.4s}
+.slide.on .tower b{height:var(--h,0)}
+.cl{margin:16px 0 0;text-align:center;font-size:clamp(17px,1.4vw,22px)}
+.cl b{display:block;font-weight:900}
+.cl span{color:#8d8981;font-variant-numeric:tabular-nums}
+.slide.books{overflow:hidden}
+.facts[hidden]{display:none!important}
+.kiosk .hint{display:none!important}
+.board li.empty{display:block}
+.callup .p{max-width:none}
+.desk .slide>.ects{max-width:min(100%,1100px)!important;width:100%}
+.atl h1{font-size:clamp(56px,5.6vw,104px)}
+.atl .lede{max-width:30ch}
+.qrbox p{max-width:22ch}
 </style>
 </head>
 <body>
@@ -252,6 +315,20 @@ canvas#topo{transition:opacity .3s}
   <div class="blob a"></div><div class="blob b"></div>
   <canvas id="topo"></canvas>
   <div class="grain"></div>
+
+  <section class="view" id="attract" aria-live="polite">
+    <div class="atl">
+      <h1>Your 2026,<span>unwrapped.</span></h1>
+      <p class="lede">Your year on the phone: the good, the weird and the forgettable. On this screen.</p>
+      <div class="qrbox"><div class="qr" id="qr"></div><p><b>Scan to join</b>Answer three questions on your phone, then watch this screen.</p></div>
+    </div>
+    <div class="atr">
+      <section class="board" aria-label="Up next"><h3>Up next</h3><ol id="qlist"></ol></section>
+      <section class="board" aria-label="Leaderboard"><h3>Leaderboard</h3><ol id="alist"></ol></section>
+    </div>
+    <p class="status" id="kstat"></p>
+    <div class="callup" id="callup"><p class="k">Up next</p><div class="cname" id="cname"></div><p class="p">Eyes on the screen. Your year starts in <b id="ccount">5</b></p></div>
+  </section>
 
   <section class="view" id="setup">
     <h1>Your 2026,<span>unwrapped.</span></h1>
@@ -262,8 +339,8 @@ canvas#topo{transition:opacity .3s}
       <input type="range" id="hr" min="1" max="10" step=".25" value="4.25">
     </div>
     <div class="field"><span class="lab">Most used app</span><div class="chips" id="apps"></div></div>
+    <div class="field"><label for="bk">Books read this year (optional)</label><input type="text" inputmode="numeric" id="bk" autocomplete="off" maxlength="3" placeholder="e.g. 4"></div>
     <button class="go" id="go" type="button">Unwrap my year</button>
-    <button type="button" class="dl" id="dl" hidden>Download results as CSV</button>
     <p class="note">Prototype for a design study. All numbers are made up from your three answers.</p>
 
   </section>
@@ -279,12 +356,17 @@ canvas#topo{transition:opacity .3s}
 </div>
 </div>
 
+<script src="config.js"></script>
+<script src="qrcode.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf=n=>Math.round(n).toLocaleString('en-US');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* kiosk: the screen plays the phone queue on its own. Add ?manual to the address to use the old form on this computer. */
+const KIOSK=!new URLSearchParams(location.search).has('manual');
+if(KIOSK)document.documentElement.classList.add('kiosk');
 
 /* app profiles: share of total screen time, avg item length (s), item noun, breakdown weights */
 const APPS={
@@ -304,7 +386,7 @@ const CATS=[
   ['Refreshing, just in case','#9a958c'],
   ['Stuff you really enjoyed','var(--lime)']
 ];
-const st={name:'Lena',h:4.25,app:'Instagram',v:'B'};
+const st={name:'Lena',h:4.25,app:'Instagram',v:'B',books:NaN};
 
 /* ---------- setup ---------- */
 const appsEl=$('#apps');
@@ -341,36 +423,34 @@ function calc(){
 function build(d){
   const N=esc(st.name||'you'),A=esc(st.app),P=d.P;
   const S=[];
-  S.push({v:'AB',bg:'#0b0b0d',ink:'#b7a4ff',glow:1,dur:6000,scene:{hor:.68,amp:.22,sun:'#b7a4ff'},html:`
+  S.push({auto:1,min:7500,v:'AB',bg:'#0b0b0d',ink:'#b7a4ff',glow:1,scene:{hor:.68,amp:.22,sun:'#b7a4ff'},html:`
     <p class="k r" style="--i:0">Hey ${N}</p>
     <h2 class="h r" style="--i:1">What a year. You picked up your phone</h2>
     <div class="mega l r" style="--i:2" data-count="${Math.round(d.pick*365)}">0</div>
     <h2 class="h r" style="--i:3">times.</h2>
     <p class="p r" style="--i:4">Let's see where all that time went.</p>`});
-  S.push({ctr:1,v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.35,lt:1,dur:6500,html:`
+  S.push({auto:1,ctr:1,v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.35,lt:1,html:`
     <p class="k r" style="--i:0">Your total screen time</p>
     <div class="mega r" style="--i:1" data-count="${Math.round(d.year)}">0</div>
     <h2 class="h r" style="--i:2">hours.</h2>
     <div class="sp"></div>
     <div class="tall r" style="--i:3" data-count="${Math.round(d.year/16)}">0</div>
     <p class="p r" style="--i:4;margin-top:0">full waking days. That's about ${Math.round(d.year/16/7)} weeks of your year. Let's open it up.</p>`});
-  S.push({v:'AB',bg:'#0b0b0d',ink:'#c8f03c',ta:.22,dur:9000,html:`
-    <p class="k r" style="--i:0">For scale, ${nf(d.year)} hours is about</p>
-    <div class="eq">
-      <div class="r" style="--i:1"><b data-count="${Math.round(d.year/25)}">0</b><span>ECTS worth of study time, or ${(d.year/25/30).toFixed(1)} semesters.</span></div>
-      <div class="r" style="--i:2"><b data-count="${Math.round(d.year/8)}">0</b><span>books, cover to cover.</span></div>
-      <div class="r" style="--i:3"><b>${(d.year/600).toFixed(1)}</b><span>languages learned to B2.</span></div>
-      <div class="r" style="--i:4"><b data-count="${Math.round(d.year*13)}" data-pre="€">0</b><span>at a €13 student job.</span></div>
-    </div>
-    <p class="src r" style="--i:5">About 25 h per ECTS, 8 h per book, 600 h per language.</p>`});
-  S.push({dark:1,v:'AB',bg:'#0b0b0d',ink:'#ff6a2b',dur:8500,scene:{hor:.5,amp:.42,sun:'#ff6a2b',map:1,sx:.8},html:`
+  {const ects=Math.round(d.year/25),sem=(ects/30);
+  const cells=Array.from({length:Math.ceil(ects/30)*30},(_,i)=>`<i class="${i<ects?'on':''}" style="--k:${(i*14).toFixed(0)}ms"></i>`).join('');
+  S.push({auto:1,min:9000,v:'AB',bg:'#0b0b0d',ink:'#c8f03c',ta:.22,html:`
+    <p class="k r" style="--i:0">For scale</p>
+    <h2 class="h r" style="--i:1">All that time adds up to ${sem<1.05?'almost a full':sem.toFixed(1).replace('.0','')} semester${sem>=1.5?'s':''} of study.</h2>
+    <div class="ects r" style="--i:2">${cells}</div>
+    <p class="src r" style="--i:3">Each square is one ECTS, about 25 hours of work. One row is a full semester.</p>`});}
+  S.push({auto:1,min:9000,dark:1,v:'AB',bg:'#0b0b0d',ink:'#ff6a2b',scene:{hor:.5,amp:.42,sun:'#ff6a2b',map:1,sx:.8},html:`
     <p class="k r" style="--i:0">Your scrolling, as mountains</p>
     <h2 class="h r" style="--i:1">Each peak is a time you scrolled the most.</h2>
     <p class="p r" style="--i:2">The taller the mountain, the more hours. Your highest: ${d.day} nights around ${d.peak}.</p>
     <div class="pk" data-pk="0" style="color:var(--tan)"><span class="r" style="--i:3">${d.day} nights<br>${d.peak}</span></div>
     <div class="pk" data-pk="1" style="color:var(--lil)"><span class="r" style="--i:4">Exam week<br>June</span></div>
     <div class="pk" data-pk="2" style="color:var(--pink)"><span class="r" style="--i:5">Holidays<br>at home</span></div>`});
-  S.push({ctr:1,v:'AB',bg:'#2b4bff',ink:'#0b1a8f',ta:.5,dur:6500,html:`
+  S.push({auto:1,ctr:1,v:'AB',bg:'#2b4bff',ink:'#0b1a8f',ta:.5,html:`
     <p class="k r" style="--i:0">Your number one</p>
     <div class="tall r" style="--i:1;font-size:calc(clamp(70px,24vw,118px)*var(--fs,1)*var(--ds,1))">${A}</div>
     <div class="sp"></div>
@@ -379,7 +459,7 @@ function build(d){
     <h2 class="h r" style="--i:4">hours together.</h2>
     <p class="p r" style="--i:5">You opened it ${d.opens} times a day. It clearly means something to you.</p>`});
   const CONF=[['✦','#ff3d8b',12,18,44],['♥','#ff7a2b',70,10,36],['★','#ffd84a',40,55,52],['✦','#2b4bff',82,62,28],['♥','#ff3d8b',22,78,30],['✸','#ff7a2b',60,35,24],['★','#b7a4ff',8,50,26]].map((c,i)=>`<i style="left:${c[2]}%;top:${c[3]}%;color:${c[1]};font-size:${c[4]}px;--d:${i*.7}">${c[0]}</i>`).join('');
-  const pair=(o)=>S.push({ctr:1,v:'B',pair:1,bg:'#fff0f5',ink:'#ff3d8b',ta:.28,lt:1,dur:9500,flipAt:3200,real:{bg:'#0b0b0d',ink:'#ff3d8b',ta:.22,dark:1},html:`
+  const pair=(o)=>S.push({ctr:1,v:'B',pair:1,auto:1,bg:'#fff0f5',ink:'#ff3d8b',ta:.28,lt:1,real:{bg:'#0b0b0d',ink:'#ff3d8b',ta:.22,dark:1},html:`
     <div class="lay pr"><p class="k r" style="--i:0">${o.pk}</p><h2 class="h r" style="--i:1">${o.ph}</h2><div class="mega l r" style="--i:2" data-count="${o.pn}">0</div><h2 class="h r" style="--i:3">${o.pe}</h2><div class="sticker r" style="--i:4">${o.st}</div><div class="conf r" style="--i:5">${CONF}</div>${o.ps?`<p class="src r" style="--i:5;opacity:.75">${o.ps}</p>`:''}</div>
     <div class="lay re"><p class="k r2" style="--i:0">The full picture</p><h2 class="h r2" style="--i:1">${o.rh}</h2><div class="mega l r2" style="--i:2" data-count="${o.rn}">0</div>${o.re?`<h2 class="h r2" style="--i:3">${o.re}</h2>`:''}<div class="sp"></div><p class="p r2" style="--i:4">${o.rp}</p>${o.rs?`<p class="src r2" style="--i:5">${o.rs}</p>`:''}</div>`});
   const nights=Math.round(365*Math.min(.85,(.08+st.h*.07)*d.nightF)),worse=Math.round(nights*d.J(.45,.25)),yearOpens=d.opens*365;
@@ -448,26 +528,30 @@ function build(d){
       {pk:'Your generous year',ph:'You gave',pn:Math.round(items*.03),pe:'upvotes! ⬆️',st:'Empower others',
        rh:'You posted',rn:d.posted,re:'times yourself.',rp:'Belonging, mostly as a lurker.'}]
   };
-  PAIRS[st.app].forEach(pair);
-  S.push({dark:1,v:'B',bg:'#0b0b0d',ink:'#5a5a66',ta:.25,dur:11000,html:`
-    <p class="k r" style="--i:0">Our best guess at what those ${nf(d.top)} hours held</p>
-    <div class="rows">${d.cats.map((c,i)=>`<div class="row r${i===6?' good':''}" style="--i:${i+1}"><span>${c.n}</span><em>${nf(c.h)} h</em><div class="track"><b style="--w:${(c.pct/Math.max(...d.cats.map(x=>x.pct))*100).toFixed(1)}%;--c:${c.c};transition-delay:${(i*.11+.4).toFixed(2)}s"></b></div></div>`).join('')}</div>
-    <div class="sp"></div>
-    <h2 class="h r" style="--i:8">Most of it blurs together. Does that bother you?</h2>`});
-  S.push({ctr:1,dark:1,v:'B',bg:'#0b0b0d',ink:'#2a2a30',ta:.2,dur:7500,reel:1,
+  const BEST={Instagram:[0,3],TikTok:[0,1],YouTube:[1,2],Snapchat:[0,2],X:[0,1],Reddit:[0,2]};
+  BEST[st.app].forEach(k=>pair(PAIRS[st.app][k]));
+  S.push({ctr:1,dark:1,v:'B',bg:'#0b0b0d',ink:'#2a2a30',ta:.2,dur:13000,reel:1,
     enter(el){const c=el.querySelector('.rw');c.width=el.clientWidth*dpr;c.height=el.clientHeight*dpr;el.querySelector('#rwp').style.opacity=0},
     anim(el,t){reelDraw(el,t,d.items,P.noun)},html:`
     <canvas class="rw"></canvas><div class="rwshade"></div>
-    <div class="rwt"><p class="k">On ${A}, this year</p><div class="mega l" id="rwn">1</div><h2 class="h" id="rwl">reel.</h2><p class="p" id="rwp">One after another, after another.</p></div>`});
-  S.push({ctr:1,dark:1,v:'B',bg:'#c8f03c',ink:'#0b0b0d',ta:.3,lt:1,dur:7000,html:`
-    <p class="k r" style="--i:0">On ${A} you watched</p>
-    <div class="mega l r" style="--i:1" data-count="${Math.round(d.items)}">0</div>
-    <h2 class="h r" style="--i:2">${P.noun}.</h2>
-    <div class="sp"></div>
-    <p class="k r" style="--i:3">Say you remember 20 of them. That's</p>
-    <div class="tall r" style="--i:4">${(20/d.items*100).toPrecision(2)}%</div>
-    <p class="p r" style="--i:5">of everything you watched. The rest is somewhere in the scroll.</p>`});
-  S.push({ctr:1,dark:1,v:'B',bg:'#ff6a2b',ink:'#0b0b0d',ta:.3,lt:1,dur:9000,html:`
+    <div class="rwt"><p class="k">On ${A}, this year</p><div class="mega l" id="rwn">1</div><h2 class="h" id="rwl">reel.</h2><p class="p" id="rwp">One after another. Say you remember 20 of them: that's ${(20/d.items*100).toPrecision(2)}% of what you watched.</p></div>`});
+  {const bk=st.books,known=Number.isFinite(bk),nb=known?bk:0,bookH=nb*8,perBook=Math.round(8*3600/(d.top*3600/d.items));
+  const spines=Array.from({length:Math.min(nb,40)},(_,i)=>`<i style="--w:${78+((i*37)%22)}%;--c:${['#c8f03c','#ff3d8b','#2b4bff','#ff6a2b','#b7a4ff','#f4f1ea'][i%6]};--k:${i*60}ms"></i>`).join('');
+  const ratio=d.top/Math.max(8,bookH);
+  const line=!known?`Most students read 4 to 8 books a year for fun. In the time one book takes, you watched about ${nf(perBook)} ${P.noun}.`
+    :nb===0?`Not a reading year. In the time one book takes, you watched about ${nf(perBook)} ${P.noun}.`
+    :`For every hour with a book, you spent ${ratio>=10?Math.round(ratio):ratio.toFixed(1)} hours on ${A}.`;
+  S.push({auto:1,min:10000,dark:1,v:'B',bg:'#0b0b0d',ink:'#2a2a30',ta:.2,books:1,
+    enter(el){const t=el.querySelector('.tower b');const hh=el.querySelector('.stack').offsetHeight||40;t.style.setProperty('--h',Math.min(el.clientHeight*3,Math.max(hh,12)*ratio)+'px')},html:`
+    <div class="bvr">
+      <div class="bvt"><p class="k r" style="--i:0">${known?`You read ${nb} book${nb===1?'':'s'} this year`:'Books vs. '+esc(P.noun)}</p>
+        <h2 class="h r" style="--i:1">${line}</h2></div>
+      <div class="cols">
+        <div class="col"><div class="stack">${spines||'<span class="none">no books yet</span>'}</div><p class="cl"><b>Books</b><span>${nf(bookH)} h</span></p></div>
+        <div class="col"><div class="tower"><b></b></div><p class="cl"><b>${A}</b><span>${nf(d.top)} h</span></p></div>
+      </div>
+    </div>`});}
+  S.push({ctr:1,dark:1,v:'B',bg:'#ff6a2b',ink:'#0b0b0d',ta:.3,lt:1,dur:13500,html:`
     <p class="k r" style="--i:0">Your screen receipt</p>
     <div class="slot"><div class="rcpt">
       <h3>${A.toUpperCase()} STORE</h3><p class="c">Open 24/7 · 365 days<br>Cashier: the algorithm</p><hr>
@@ -477,13 +561,6 @@ function build(d){
       <div class="li"><span>Change</span><span>0 min</span></div><hr>
       <p class="c">*if time were money<br>Thank you for scrolling!<br>See you tomorrow, 07:12</p><div class="bc"></div>
     </div></div>`});
-  S.push({ctr:1,dark:1,v:'B',bg:'#b7a4ff',ink:'#0b0b0d',ta:.3,lt:1,dur:7000,html:`
-    <p class="k r" style="--i:0">Your phone status</p>
-    <div class="heart r" style="--i:1">It's complicated</div>
-    <h2 class="h r" style="--i:2">with ${A}.</h2>
-    <div class="sp"></div>
-    <p class="p r" style="--i:3">Some days it was there for you. Some days it kept you up.</p>
-    <p class="p r" style="--i:4">You said "just five more minutes" about ${d.jf} times. Relatable.</p>`});
   {
   const PERS={Instagram:['The 1 AM Archaeologist','You don\'t scroll. You excavate. Somewhere tonight, a 2019 holiday photo is one accidental like away from disaster.','Finding anyone\'s profile from 2016'],
     TikTok:['The Infinite Swiper','Your thumb has never met a video it couldn\'t skip in under two seconds.','Spotting the one funny video in a sea of 400'],
@@ -530,7 +607,7 @@ function build(d){
   const STEPS=[];{let c=0,iv=70;while(c<3800){STEPS.push(c);c+=iv;iv*=1.085}}
   const FL=['#0b0b0d','#1d0b22','#0b1638','#26090f','#0b2016','#1d1a0b'];
   const BURST=Array.from({length:26},(_,i)=>{const a=i/26*Math.PI*2,r=34+(i*37%30);return`<i style="--x:${(Math.cos(a)*r).toFixed(1)}vmin;--y:${(Math.sin(a)*r).toFixed(1)}vmin;--r:${i*47%360}deg;color:${['#c8f03c','#ff3d8b','#ffd84a','#f4f1ea','#ff6a2b'][i%5]}">${['✦','★','♥','✸'][i%4]}</i>`}).join('');
-  S.push({ctr:1,v:'AB',bg:'#0b0b0d',ink:'#b7a4ff',ta:.3,dur:11500,skip:6600,
+  S.push({ctr:1,v:'AB',bg:'#0b0b0d',ink:'#b7a4ff',ta:.3,dur:16500,skip:6600,
     enter(el){el.dataset.ph='';el.dataset.k='-1';el.classList.remove('ph1','ph2','ph3','hot')},
     anim(el,t){
       const ph=t<2600?1:t<6600?2:3;
@@ -549,31 +626,22 @@ function build(d){
         <div class="traits" style="--i:3"><div><span>Habitat</span><b>${A}, ${d.day}s ${d.peak}</b></div><div><span>Superpower</span><b>${pr[2]}</b></div><div><span>Thumb distance</span><b>${nf(km)} km. ${dist}</b></div></div></div>
     </div>`});
   }
-  S.push({v:'B',bg:'#0b0b0d',ink:'#c8f03c',glow:1,dur:8000,scene:{hor:.82,amp:.14,sun:'#c8f03c'},html:`
-    <p class="k r" style="--i:0">The good parts</p>
-    <h2 class="h r" style="--i:1">Plenty of it was worth it.</h2>
+  S.push({auto:1,min:9000,v:'B',bg:'#0b0b0d',ink:'#c8f03c',glow:1,scene:{hor:.82,amp:.14,sun:'#c8f03c'},html:`
+    <p class="k r" style="--i:0">You and ${A}: it's complicated</p>
+    <h2 class="h r" style="--i:1">But plenty of it was worth it.</h2>
     <div class="mega r" style="--i:2;color:var(--lime)" data-count="${Math.round(d.useful.h)}">0</div>
     <h2 class="h r" style="--i:3">hours you really enjoyed.</h2>
     <p class="p r" style="--i:4">The voice note from a friend abroad. The recipe you really cooked. The tutorial that saved your exam. The meme your mum still quotes.</p>
     <p class="src r" style="--i:5">That's ${Math.round(d.useful.pct)}% of your ${A} time.</p>`});
-  S.push({ctr:1,v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.3,lt:1,dur:0,html:`
-    <p class="k r" style="--i:0">Only you can answer this one</p>
-    <h2 class="h r" style="--i:1;font-size:calc(clamp(40px,12vw,54px)*var(--fs,1)*var(--ds,1))">So, ${N}. How do you feel about your year?</h2>
-    <div class="opts r" style="--i:2" id="opts">
-      <button class="opt" data-a="yes" type="button">Pretty good</button>
-      <button class="opt" data-a="some" type="button">Mixed</button>
-      <button class="opt" data-a="no" type="button">I'd change some of it</button>
-    </div>
-    <p class="reply" id="reply"></p>`});
   const big=st.v==='B'?d.biggest.n:'Scrolling';
-  S.push({fin:1,v:'AB',bg:'#0b0b0d',ink:'#ff3d8b',glow:1,dur:0,scene:{hor:.9,amp:.1,sun:'#ff3d8b',nosun:1},html:`
+  S.push({fin:1,v:'AB',bg:'#0b0b0d',ink:'#ff3d8b',glow:1,dur:KIOSK?22000:0,scene:{hor:.9,amp:.1,sun:'#ff3d8b',nosun:1},html:`
     <div class="fin">
       <div class="sum">
         <p class="sk r" style="--i:0">${N}'s 2026, unwrapped</p>
         <div class="smega r" style="--i:1">${nf(d.year)} h</div>
         <p class="sk r" style="--i:2">on the phone this year</p>
         <dl class="r" style="--i:3"><dt>Top app</dt><dd>${A} · ${nf(d.top)} h</dd><dt>Mostly</dt><dd>${esc(big)}</dd><dt>Status</dt><dd>It's complicated</dd><dt>Peak</dt><dd>${d.day}s, ${d.peak}</dd></dl>
-        <div class="facts r" style="--i:4">
+        ${KIOSK?`<p class="nxt r" style="--i:4" id="nxt"></p>`:''}<div class="facts r" style="--i:4"${KIOSK?' hidden':''}>
           <button type="button" class="pri" id="replay">Watch again</button>
           <button type="button" id="next">Start over</button>
         </div>
@@ -592,14 +660,20 @@ function build(d){
 let S=[],cur=0,t0=0,elapsed=0,paused=false,raf=0,data=null;
 const phone=$('#phone'),slidesEl=$('#slides'),barsEl=$('#bars');
 function open(){
-  st.name=$('#nm').value.trim()||'friend';
+  if(!KIOSK){st.name=$('#nm').value.trim()||'friend';const b=parseInt($('#bk').value,10);st.books=Number.isFinite(b)&&b>=0?Math.min(b,500):NaN}
   data=calc();S=build(data);
   slidesEl.innerHTML=S.map((s,i)=>`<div class="slide${s.lt?' lt':''}${s.ctr?' ctr':''}${s.fin?' last':''}" data-i="${i}">${s.html}</div>`).join('');
   barsEl.innerHTML=S.map(()=>'<i><b></b></i>').join('');
-  $('#setup').style.display='none';$('#story').classList.add('open');
+  /* time on screen grows with the amount of text on the slide */
+  const wc=e=>e?(e.textContent.match(/[A-Za-z0-9€%]\S*/g)||[]).length:0;
+  S.forEach((s,i)=>{if(!s.auto)return;const el=slidesEl.children[i];
+    if(s.pair){s.flipAt=Math.max(4200,1800+wc(el.querySelector('.pr'))*300);s.dur=s.flipAt+Math.max(5500,2400+wc(el.querySelector('.re'))*330)}
+    else s.dur=Math.max(s.min||6000,2600+wc(el)*330)});
+  slidesEl.children[S.findIndex(s=>s.books)]?.classList.add('books');
+  $('#setup').style.display='none';showAttract(false);$('#story').classList.add('open');
   saved=false;st.feel=null;bindSlideControls();storyOpen=true;auStart();go(0);
 }
-function closeStory(){storyOpen=false;setVol();cancelAnimationFrame(raf);$('#story').classList.remove('open');$('#setup').style.display='';setLook(HOME)}
+function closeStory(){storyOpen=false;setVol();cancelAnimationFrame(raf);$('#story').classList.remove('open');if(KIOSK)showAttract(true);else $('#setup').style.display='';setLook(HOME)}
 let tapX=-1,tapY=-1,washT=0;
 function wash(color){
   const old=phone.style.backgroundColor;
@@ -643,7 +717,7 @@ function go(i){
   els[i].querySelectorAll('[data-count]').forEach(countUp);
   cancelAnimationFrame(raf);tick();
 }
-const SLOW=1.5; /* every slide stays 50% longer */
+const SLOW=1; /* durations are set per slide */
 function tick(){
   raf=requestAnimationFrame(tick);
   const s=S[cur],now=performance.now();
@@ -653,7 +727,7 @@ function tick(){
   if(s.pair&&elapsed>=s.flipAt*SLOW&&!slidesEl.children[cur].classList.contains('flip'))flip();
   if(!s.dur){fill.style.width='100%';return}
   fill.style.width=Math.min(100,elapsed/(s.dur*SLOW)*100)+'%';
-  if(elapsed>=s.dur*SLOW&&cur<S.length-1)go(cur+1);
+  if(elapsed>=s.dur*SLOW){if(cur<S.length-1)go(cur+1);else if(KIOSK&&!ending){ending=true;finishWrap()}}
 }
 function flip(){
   const el=slidesEl.children[cur],s=S[cur];if(!s.pair||el.classList.contains('flip'))return;
@@ -693,47 +767,80 @@ function countUp(el){
   const step=n=>{const k=D?Math.min(1,(n-t)/D):1,e=1-Math.pow(1-k,4);el.textContent=pre+nf(to*e);if(k<1)requestAnimationFrame(step)};
   step(t);
 }
-/* ---------- leaderboard: shared database when available, this browser otherwise ---------- */
-let saved=false,dbRef=null,myId=null;
-const dbReady=(window.claude&&window.claude.use)?Promise.resolve(window.claude.use('db')).then(d=>{dbRef=d;return d}).catch(()=>null):Promise.resolve(null);
+/* ---------- queue and leaderboard: Supabase (config.js) ---------- */
+let saved=false,myId=null,ending=false,playing=null,busy=false,nextName='';
+const CFG=window.UNWRAP_CONFIG||{};
+const sb=(path,opt={})=>fetch(CFG.url+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({apikey:CFG.key,'Content-Type':'application/json'},opt.headers||{})}))
+  .then(async r=>{const t=await r.text();if(!r.ok)throw new Error(r.status+' '+t);return t?JSON.parse(t):null});
+const hoursOf=r=>Math.round(+r.daily*365);
 function renderBoard(rows,note){
   const list=$('#blist'),sub=$('#bsub');if(!list)return;
   rows=rows.filter(r=>r&&typeof r.name==='string'&&isFinite(+r.hours)).sort((a,b)=>b.hours-a.hours);
   const me=rows.findIndex(r=>r.id===myId);
   sub.textContent=me>=0?`You're #${me+1} of ${rows.length}.`:'';
   $('#bnote').textContent=note||'';
-  list.innerHTML=rows.map((r,i)=>`<li class="${r.id===myId?'me':''}"><b>${i+1}</b><span>${esc(r.name.slice(0,20))}<small>${esc(String(r.app||'').slice(0,12))}</small></span><em>${nf(+r.hours)} h</em></li>`).join('');
+  list.innerHTML=rows.map((r,i)=>`<li class="${r.id===myId?'me':''}"><b>${i+1}</b><span>${esc(r.name.slice(0,24))}<small>${esc(String(r.app||'').slice(0,12))}</small></span><em>${nf(+r.hours)} h</em></li>`).join('');
   const m=list.querySelector('.me');if(m)list.scrollTop=Math.max(0,m.offsetTop-list.clientHeight/2+m.offsetHeight/2);
 }
 async function saveAndLoad(){
-  const entry={name:(st.name||'friend').slice(0,20),hours:Math.round(data.year),app:st.app,daily:st.h,version:st.v,feel:st.feel||null,at:Date.now()};
-  /* 1. run on a laptop with server.py: results go into leaderboard.csv */
-  if(location.protocol.startsWith('http')&&!window.claude){
-    try{const r=await fetch('api/board',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
-      if(r.ok){const j=await r.json();if(Array.isArray(j.rows)){myId=j.id;renderBoard(j.rows,'Saved to leaderboard.csv on this laptop.');return}}}catch(err){}
-  }
-  /* 2. on Claude: the page's shared database */
-  await Promise.race([dbReady,new Promise(r=>setTimeout(r,5000))]);
-  if(dbRef){
+  if(KIOSK&&playing){
+    myId=playing.id;
+    try{await sb('entries?id=eq.'+playing.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'played'})})}catch(err){}
     try{
-      const col=dbRef.collection('board'),ref=col.doc();myId=ref.id;await ref.set(entry);
-      const snap=await col.orderBy('hours','desc').limit(500).get();
-      renderBoard(snap.docs.map(d=>Object.assign({id:d.id},d.data())));return;
-    }catch(err){myId=null}
+      const rows=await sb('entries?select=id,name,daily,app&or=(status.eq.played,id.eq.'+playing.id+')&order=daily.desc&limit=500');
+      renderBoard(rows.map(r=>({id:r.id,name:r.name,app:r.app,hours:hoursOf(r)})));
+    }catch(err){renderBoard([{id:myId,name:st.name,app:st.app,hours:Math.round(data.year)}],'Leaderboard is offline right now.')}
+    try{const q=await sb('entries?select=name&status=eq.waiting&order=id.asc&limit=1');nextName=q[0]?q[0].name:''}catch(err){nextName=''}
+    const n=$('#nxt');if(n)n.textContent=nextName?`Next up: ${nextName}. Get ready!`:'Want your own? Scan the code on the next screen.';
+    return;
   }
+  /* ?manual on this computer: kept in this browser only */
+  const entry={name:(st.name||'friend').slice(0,24),hours:Math.round(data.year),app:st.app,at:Date.now()};
   let rows=[];try{rows=JSON.parse(localStorage.getItem('unwrap-board'))||[]}catch(err){}
   myId='l'+entry.at;rows.push(Object.assign({id:myId},entry));
   try{localStorage.setItem('unwrap-board',JSON.stringify(rows.slice(-500)))}catch(err){}
-  renderBoard(rows,'Saved on this computer only.');
+  renderBoard(rows,'Test mode: saved on this computer only.');
 }
 
-/* opened as a plain file (no server.py): results stay in this browser, offer them as a CSV download */
-{const dl=$('#dl');
-  if(location.protocol==='file:'){dl.hidden=false;dl.addEventListener('click',()=>{
-    let rows=[];try{rows=JSON.parse(localStorage.getItem('unwrap-board'))||[]}catch(err){}
-    const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-    const csv='﻿id,time,name,daily_hours,hours_per_year,app,version,feel\n'+rows.map(r=>[r.id,new Date(r.at||0).toLocaleString(),r.name,r.daily,r.hours,r.app,r.version,r.feel].map(q).join(',')).join('\n');
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='leaderboard.csv';a.click();})}}
+/* ---------- kiosk loop: waiting screen → call-up → story → back ---------- */
+const attractEl=$('#attract'),played=new Set();
+function showAttract(on){attractEl.classList.toggle('show',KIOSK&&on)}
+function makeQR(){
+  const el=$('#qr');if(!el||typeof qrcode!=='function')return;
+  const u=new URL('join.html',location.href);u.search='';u.hash='';
+  const q=qrcode(0,'M');q.addData(u.href);q.make();el.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});
+  el.title=u.href;
+}
+function renderAttract(queue,board){
+  $('#qlist').innerHTML=queue.length?queue.slice(0,4).map((r,i)=>`<li><b>${i+1}</b><span>${esc(r.name.slice(0,24))}<small>${esc(r.app)}</small></span><em>${i===0?'next':''}</em></li>`).join('')
+    :'<li class="empty">Nobody in line. Scan the code and you\'re next.</li>';
+  $('#alist').innerHTML=board.length?board.slice(0,8).map((r,i)=>`<li><b>${i+1}</b><span>${esc(r.name.slice(0,24))}<small>${esc(r.app)}</small></span><em>${nf(hoursOf(r))} h</em></li>`).join('')
+    :'<li class="empty">No years unwrapped yet.</li>';
+}
+function kstat(t,err){const e=$('#kstat');e.textContent=t||'';e.classList.toggle('err',!!err)}
+async function poll(){
+  if(!KIOSK)return;
+  if(!CFG.url||!CFG.key){kstat('Missing config.js: add your Supabase address and key.',true);return}
+  try{
+    const queue=(await sb('entries?select=id,name,daily,app,books,status&status=in.(waiting,playing)&order=id.asc&limit=10')).filter(r=>!played.has(r.id));
+    if(!storyOpen&&!busy){const board=await sb('entries?select=id,name,daily,app&status=eq.played&order=daily.desc&limit=8');renderAttract(queue,board)}
+    kstat(AU.ctx&&AU.ctx.state!=='running'?'Click anywhere once to turn the sound on.':'');
+    if(!playing&&!busy&&!storyOpen&&queue.length)callUp(queue[0]);
+  }catch(err){kstat('Can\'t reach the queue. Check the internet connection.',true)}
+}
+function callUp(r){
+  busy=true;playing=r;played.add(r.id);ending=false;
+  sb('entries?id=eq.'+r.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'playing'})}).catch(()=>{});
+  st.name=String(r.name||'friend').slice(0,24);st.h=Math.max(.5,Math.min(16,+r.daily||3));st.app=APPS[r.app]?r.app:'Instagram';
+  st.books=r.books==null?NaN:Math.max(0,Math.min(500,+r.books));st.v='B';
+  const c=$('#callup');$('#cname').textContent=st.name;c.classList.add('on');auStart();
+  let n=5;$('#ccount').textContent=n;
+  const iv=setInterval(()=>{n--;$('#ccount').textContent=Math.max(n,1);if(n<=0){clearInterval(iv);c.classList.remove('on');open();busy=false}},1000);
+}
+function finishWrap(){
+  setTimeout(()=>{closeStory();playing=null;poll()},400);
+}
+
 
 /* tap left/right, hold to pause */
 let downAt=0,downX=0;
@@ -825,7 +932,7 @@ const REPLY={
 };
 function bindSlideControls(){
   const opts=$('#opts');
-  opts.addEventListener('click',e=>{
+  if(opts)opts.addEventListener('click',e=>{
     const b=e.target.closest('.opt');if(!b)return;
     const a=b.dataset.a,first=!opts.dataset.done;
     opts.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));
@@ -834,6 +941,7 @@ function bindSlideControls(){
     setTimeout(()=>{if(S[cur]&&slidesEl.children[cur].contains(opts))go(cur+1)},2600);
   });
 
+  if(KIOSK)return;
   $('#replay').addEventListener('click',()=>go(0));
   $('#next').addEventListener('click',()=>{$('#nm').value='';closeStory();$('#nm').focus()});
 }
@@ -923,6 +1031,14 @@ function draw(now){
   cx.globalAlpha=1;
 }
 requestAnimationFrame(draw);
+/* ---------- start the kiosk loop ---------- */
+if(KIOSK){
+  $('#setup').style.display='none';showAttract(true);makeQR();poll();setInterval(poll,3000);
+  /* browsers only play sound after one click; a kiosk browser flag can skip this (see README) */
+  addEventListener('pointerdown',()=>{auInit();if(AU.ctx)AU.ctx.resume().catch(()=>{})});
+  let idleT=0;const idle=()=>{document.documentElement.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.documentElement.classList.add('idle'),3000)};
+  addEventListener('pointermove',idle);idle();
+}
 }
 </script>
 </body>
