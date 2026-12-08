@@ -167,7 +167,7 @@ canvas#topo{transition:opacity .3s}
 .hot .shuf{animation:shake .12s linear infinite;color:var(--lime)}
 @keyframes shake{25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,3px)}}
 .pname{font-size:calc(clamp(56px,7.4vw,132px)*var(--fs,1));line-height:.92;font-weight:900;font-variation-settings:"wdth" 75;letter-spacing:-.03em;color:var(--lime);margin:6px 0 10px;text-wrap:balance;text-shadow:0 6px 30px #0006}
-.ph3 .rv3>*{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0)*160ms + 250ms)}
+.ph3 .rv3>*{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0)*450ms + 300ms)}
 .rv3 .p{max-width:34ch;font-size:calc(21px*var(--fs,1))}
 .traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;width:min(980px,90vw);text-align:left}
 .traits div{background:#0b0b0d66;border:1.5px solid #ffffff2a;border-radius:20px;padding:16px 18px}
@@ -604,19 +604,20 @@ function build(d){
   const km=Math.round(d.year*d.mPerH/1000),CITIES=[['Bratislava',80],['Brno',140],['Graz',200],['Budapest',245],['Salzburg',300],['Prague',330],['Munich',435],['Venice',600]];
   let city=null;CITIES.forEach(c=>{if(km>=c[1])city=c});
   const dist=city?`That's Vienna to ${city[0]}.`:`That's ${Math.round(km/.105)} football pitches.`;
-  const STEPS=[];{let c=0,iv=70;while(c<3800){STEPS.push(c);c+=iv;iv*=1.085}}
+  const P1=5000,P2=10500; /* persona: intro until P1, shuffle until P2, then reveal */
+  const STEPS=[];{let c=0,iv=130;while(c<P2-P1-700){STEPS.push(c);c+=iv;iv*=1.07}}
   const FL=['#0b0b0d','#1d0b22','#0b1638','#26090f','#0b2016','#1d1a0b'];
   const BURST=Array.from({length:26},(_,i)=>{const a=i/26*Math.PI*2,r=34+(i*37%30);return`<i style="--x:${(Math.cos(a)*r).toFixed(1)}vmin;--y:${(Math.sin(a)*r).toFixed(1)}vmin;--r:${i*47%360}deg;color:${['#c8f03c','#ff3d8b','#ffd84a','#f4f1ea','#ff6a2b'][i%5]}">${['✦','★','♥','✸'][i%4]}</i>`}).join('');
-  S.push({ctr:1,v:'AB',bg:'#0b0b0d',ink:'#b7a4ff',ta:.3,dur:16500,skip:6600,
+  S.push({ctr:1,v:'AB',bg:'#0b0b0d',ink:'#b7a4ff',ta:.3,dur:P2+14500,skip:P2,
     enter(el){el.dataset.ph='';el.dataset.k='-1';el.classList.remove('ph1','ph2','ph3','hot')},
     anim(el,t){
-      const ph=t<2600?1:t<6600?2:3;
+      const ph=t<P1?1:t<P2?2:3;
       if(el.dataset.ph!=ph){el.dataset.ph=ph;el.classList.remove('ph1','ph2','ph3');el.classList.add('ph'+ph);
         if(ph===2){auDuck(true)}
         if(ph===3){el.classList.remove('hot');auDuck(false);auBoom();setLook({bg:'#2b4bff',ink:'#0b1a8f',ta:.45,glow:1},null)}}
-      if(ph===2){let k=0;for(let q=0;q<STEPS.length;q++)if(STEPS[q]<=t-2600)k=q;
+      if(ph===2){let k=0;for(let q=0;q<STEPS.length;q++)if(STEPS[q]<=t-P1)k=q;
         if(k!==+el.dataset.k){el.dataset.k=k;el.querySelector('.shuf').textContent=NAMES[(k*5+3)%NAMES.length];phone.querySelectorAll('.wash').forEach(w=>w.remove());phone.style.backgroundColor=FL[k%FL.length];auTick(k)}
-        el.classList.toggle('hot',t>5500)}
+        el.classList.toggle('hot',t>P2-1300)}
     },html:`
     <div class="rv">
       <div class="rays"></div><div class="flash"></div><div class="burst">${BURST}</div>
