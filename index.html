@@ -274,7 +274,6 @@ canvas#topo{transition:opacity .3s}
 .callup.on .cname{animation:rise 1s var(--ease) both}
 .callup .p{font-size:clamp(20px,1.8vw,30px)}
 .callup .p b{display:inline-block;min-width:1.2ch;color:var(--lime)}
-.kiosk #close{display:none}
 .quote{font-size:calc(clamp(40px,4.6vw,76px)*var(--fs,1));font-weight:900;line-height:1;letter-spacing:-.03em;font-variation-settings:"wdth" 112;max-width:20ch;margin:18px auto 0}
 /* corner badge during stories: anyone walking by can join */
 .joinbadge{display:none;position:absolute;right:max(3vw,24px);bottom:3vh;z-index:6;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:22px;background:#0b0b0dd9;border:1.5px solid #2c2c31;color:#f4f1ea;text-shadow:none;pointer-events:none}
@@ -921,7 +920,12 @@ document.addEventListener('keydown',e=>{
   if(!$('#story').classList.contains('open'))return;
   if(e.key==='ArrowRight'){if(S[cur].pair&&!slidesEl.children[cur].classList.contains('flip'))flip();else if(S[cur].skip&&elapsed<S[cur].skip)elapsed=S[cur].skip;else go(cur+1)}else if(e.key==='ArrowLeft'){go(cur-1)}else if(e.key==='Escape'){closeStory()}
 });
-$('#close').addEventListener('click',closeStory);
+$('#close').addEventListener('click',()=>{
+  if(!KIOSK){closeStory();return}
+  /* on the big screen: end this story, mark it as seen, and go back to the waiting screen */
+  if(playing)sb('entries?id=eq.'+playing.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'played'})}).catch(()=>{});
+  closeStory();playing=null;demo=false;ending=false;idleSince=Date.now();poll();
+});
 $('#snd').addEventListener('click',e=>{AU.on=!AU.on;const b=e.currentTarget;b.textContent=AU.on?'Sound on':'Sound off';b.setAttribute('aria-pressed',AU.on);if(AU.on)auStart();setVol()});
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend().catch(()=>{});else if(storyOpen&&AU.on)AU.ctx.resume().catch(()=>{})});
 
