@@ -411,7 +411,8 @@ const APPS={
   YouTube:{sh:.55,len:260,noun:'videos',w:[21,26,6,3,10,16,18],opens:22},
   Snapchat:{sh:.45,len:12,noun:'snaps and stories',w:[12,22,12,22,3,15,14],opens:52},
   X:{sh:.5,len:30,noun:'posts',w:[17,12,8,9,32,12,10],opens:41},
-  Reddit:{sh:.5,len:35,noun:'posts',w:[14,18,5,3,24,22,14],opens:29}
+  Reddit:{sh:.5,len:35,noun:'posts',w:[14,18,5,3,24,22,14],opens:29},
+  Other:{sh:.6,len:28,noun:'posts and videos',w:[16,22,14,10,10,16,12],opens:58}
 };
 const CCOL=['var(--tan)','var(--lil)','var(--pink)','#5ec8ff','#ff5a4e','#9a958c','var(--lime)'];
 const CATN={
@@ -420,7 +421,8 @@ const CATN={
   YouTube:['Ads before the video','Autoplay you never chose','Shorts, one after another','Videos left on in the background','Comment section rabbit holes','Reaction videos to videos','Videos that taught you something'],
   Snapchat:['Ads between stories','Snaps just to keep the streak','Stories of people you barely know','Checking the Snap Map','Drama in group chats','Spotlight videos','Snaps from friends that made your day'],
   X:['Promoted posts','Doomscrolling the news','Hot takes you didn\'t ask for','Following drama from afar','Arguments in the replies','Refreshing for updates','Threads that taught you something'],
-  Reddit:['Promoted posts','Threads that went nowhere','Reposts you\'d seen before','Reading strangers\' problems','Arguments in the comments','Refreshing the front page','Answers that actually helped']
+  Reddit:['Promoted posts','Threads that went nowhere','Reposts you\'d seen before','Reading strangers\' problems','Arguments in the comments','Refreshing the front page','Answers that actually helped'],
+  Other:['Ads everywhere','Notifications that could have waited','Feeds you scrolled on autopilot','Group chats on mute, read anyway','News that made you anxious','Checking for nothing in particular','Calls, maps and messages that mattered']
 };
 const GOOD={
   Instagram:['hours you really enjoyed.','The baby photos from your cousin. The recipe you really cooked. The meme your mum still quotes. The DM that turned into a friendship.'],
@@ -428,7 +430,8 @@ const GOOD={
   YouTube:['hours that taught you something.','The tutorial that saved your exam. The lecture you finally understood. The video that fixed your bike. The documentary you still talk about.'],
   Snapchat:['hours with friends that made your day.','The voice note from a friend abroad. The snap that made you laugh out loud. Staying close to someone far away.'],
   X:['hours that taught you something.','The news you really needed to know. The thread that changed your mind. The joke the whole internet shared for a day.'],
-  Reddit:['hours of answers that actually helped.','The thread that solved your exact problem. The advice you really took. The tiny community that got you.']
+  Reddit:['hours of answers that actually helped.','The thread that solved your exact problem. The advice you really took. The tiny community that got you.'],
+  Other:['hours that really helped.','The call home on a bad day. The map that got you to the right station. The message that started something good.']
 };
 const st={name:'Lena',h:4.25,app:'Instagram',v:'B',books:NaN,feel:null};
 /* the answer from the phone, set against their own numbers */
@@ -471,7 +474,7 @@ function calc(){
 
 /* ---------- slides ---------- */
 function build(d){
-  const N=esc(st.name||'you'),A=esc(st.app),P=d.P;
+  const GEN=st.app==='Other',N=esc(st.name||'you'),A=GEN?'your phone':esc(st.app),AC=GEN?'Your phone':A,P=d.P;
   const S=[];
   S.push({auto:1,min:7500,v:'AB',bg:'#0b0b0d',ink:'#b7a4ff',glow:1,scene:{hor:.68,amp:.22,sun:'#b7a4ff'},html:`
     <p class="k r" style="--i:0">Hey ${N}</p>
@@ -501,8 +504,8 @@ function build(d){
     <div class="pk" data-pk="1" style="color:var(--lil)"><span class="r" style="--i:4">Exam week<br>June</span></div>
     <div class="pk" data-pk="2" style="color:var(--pink)"><span class="r" style="--i:5">Holidays<br>at home</span></div>`});
   S.push({auto:1,ctr:1,v:'AB',bg:'#2b4bff',ink:'#0b1a8f',ta:.5,html:`
-    <p class="k r" style="--i:0">Your number one</p>
-    <div class="tall r" style="--i:1;font-size:calc(clamp(70px,24vw,118px)*var(--fs,1)*var(--ds,1))">${A}</div>
+    <p class="k r" style="--i:0">${GEN?'Your constant companion':'Your number one'}</p>
+    <div class="tall r" style="--i:1;font-size:calc(clamp(70px,24vw,118px)*var(--fs,1)*var(--ds,1))">${GEN?'Phone':A}</div>
     <div class="sp"></div>
     <h2 class="h r" style="--i:2">You two spent</h2>
     <div class="mega r" style="--i:3" data-count="${Math.round(d.top)}">0</div>
@@ -578,7 +581,14 @@ function build(d){
       {pk:'Your generous year',ph:'You gave',pn:Math.round(items*.03),pe:'upvotes! ⬆️',st:'Empower others',
        rh:'You posted',rn:d.posted,re:'times yourself.',rp:'Belonging, mostly as a lurker.'}]
   };
-  const BEST={Instagram:[0,3],TikTok:[0,1],YouTube:[1,2],Snapchat:[0,2],X:[0,1],Reddit:[0,2]};
+  PAIRS.Other=[
+      {pk:'Your 2026, always connected',ph:'You stayed in touch',pn:yearOpens,pe:'times! 📱',st:'Never miss a thing',ps:'Your phone is meant to keep you close to what matters.',
+       rh:'Times you picked it up with no reason at all:',rn:Math.round(yearOpens*.6),re:'',rp:'No message, no call. Just a quick check, out of habit.'},
+      {pk:'Your year of notifications',ph:'You got',pn:Math.round(d.pick*365*1.4),pe:'updates! 🔔',st:'Always in the loop',
+       rh:'Notifications that actually mattered:',rn:Math.round(d.pick*365*1.4*.08),re:'',rp:'Each of the others still pulled you away from whatever you were doing.'},
+      {pk:'Your late nights',ph:'You wound down with your phone',pn:nights,pe:'nights! 🌙',st:'Me time',
+       rh:'You were still on it after midnight on',rn:nights,re:'nights.',rp:`On about ${worse} of them, you slept worse for it.`}];
+  const BEST={Instagram:[0,3],TikTok:[0,1],YouTube:[1,2],Snapchat:[0,2],X:[0,1],Reddit:[0,2],Other:[0,1]};
   BEST[st.app].forEach(k=>pair(PAIRS[st.app][k]));
   S.push({ctr:1,dark:1,v:'B',bg:'#0b0b0d',ink:'#2a2a30',ta:.2,dur:13000,reel:1,
     enter(el){const c=el.querySelector('.rw');c.width=el.clientWidth*dpr;c.height=el.clientHeight*dpr;el.querySelector('#rwp').style.opacity=0},
@@ -598,7 +608,7 @@ function build(d){
         <h2 class="h r" style="--i:1">${line}</h2></div>
       <div class="cols">
         <div class="col"><div class="stack">${spines||'<span class="none">no books yet</span>'}</div><p class="cl"><b>Books</b><span>${nf(bookH)} h</span></p></div>
-        <div class="col"><div class="tower"><b></b></div><p class="cl"><b>${A}</b><span>${nf(d.top)} h</span></p></div>
+        <div class="col"><div class="tower"><b></b></div><p class="cl"><b>${GEN?'Phone':A}</b><span>${nf(d.top)} h</span></p></div>
       </div>
     </div>`});}
   S.push({ctr:1,dark:1,v:'B',bg:'#ff6a2b',ink:'#0b0b0d',ta:.3,lt:1,dur:13500,html:`
@@ -617,13 +627,15 @@ function build(d){
     YouTube:['The Rabbit Hole Explorer','You came for a pasta recipe. Three hours later you know how submarines are built.','Watching anything at 2× speed'],
     Snapchat:['The Streak Keeper',`${d.streaks} fires, zero days off. Your friendships run on a 24-hour timer.`,'Sending a photo of the ceiling with confidence'],
     X:['The Comment Section Gladiator','You rarely post. You have read every argument, all the way to the bottom.','Predicting the replies before you open them'],
-    Reddit:['The Thread Diver','You read 400 comments to find the one that agrees with you.','Knowing a little about absolutely everything']};
+    Reddit:['The Thread Diver','You read 400 comments to find the one that agrees with you.','Knowing a little about absolutely everything'],
+    Other:['The App Hopper','Five apps in two minutes, then back to the first one. Nothing new there either.','Finding your way to the home screen with your eyes closed']};
   const ALT={Instagram:['The Professional Lurker','You have watched 600 stories this month and posted none. Respect.','Watching a story without being seen'],
     TikTok:['The Algorithm Whisperer','Your For You page knows you better than your friends do. You trained it well.','Getting the exact video you didn\'t know you needed'],
     YouTube:['The Background Watcher','A video is always playing. Whether you are watching it is a different question.','Falling asleep to a 3-hour documentary'],
     Snapchat:['The Story Speedrunner','You tap through stories faster than anyone can post them.','Knowing every friend\'s weekend by Monday morning'],
     X:['The Silent Refresher','Nothing new happened. You checked anyway, about every four minutes.','Being first to know, and first to forget'],
-    Reddit:['The Professional Lurker','You have read everything and upvoted almost nothing.','Finding the one thread that answers your exact question']};
+    Reddit:['The Professional Lurker','You have read everything and upvoted almost nothing.','Finding the one thread that answers your exact question'],
+    Other:['The Pocket Checker','You check your phone the way some people check the stove. Three times, just to be sure.','Feeling a buzz that never happened']};
   const MORE={
     Instagram:[['The Highlight Reel Critic','You have rated 4,000 holidays, 300 brunches and one engagement. None of them were yours.','Spotting a filter from across the room'],
       ['The Close Friends Detective','You know who is dating who before they do. Mostly from who liked what, and when.','Reading a like at 3 AM like a crime scene'],
@@ -642,7 +654,9 @@ function build(d){
       ['The Quote Tweet Spectator','You live for the drama in the quotes, not the post.','Finding the one reply that started it all']],
     Reddit:[['The Rabbit Hole Historian','You started on a recipe and ended on the history of medieval bread laws.','Opening twelve tabs from one comment'],
       ['The Advice Thread Judge','You have decided who is wrong in 300 strangers\' arguments. You are usually right.','Reaching a verdict in under a minute'],
-      ['The Front Page Regular','If it happened on the internet today, you saw it before lunch.','Knowing every meme\'s origin story']]
+      ['The Front Page Regular','If it happened on the internet today, you saw it before lunch.','Knowing every meme\'s origin story']],
+    Other:[['The Home Screen Wanderer','You unlock, swipe twice, and forget why you came.','Opening an app and closing it in one move'],
+      ['The Group Chat Archivist','312 unread messages in four chats. You will catch up. One day.','Muting a chat without leaving it']]
   };
   const ANY=[['The Midnight Refresher',`Your phone is brightest after midnight. Your most active minute this year: ${d.peak}.`,'Staying awake for one more video'],
     ['The Notification Chaser','One buzz and you are gone. Even when it was just a battery warning.','Unlocking the phone in under half a second'],
@@ -675,7 +689,7 @@ function build(d){
       <div class="rv1"><h2 class="h">${N}, we looked at every scroll of your year.</h2><p class="p">Time to find out who you really are online.</p></div>
       <div class="rv2"><p class="k">Your scroll persona is</p><div class="shuf">...</div></div>
       <div class="rv3"><p class="k" style="--i:0">Your scroll persona</p><h2 class="pname" style="--i:1">${pr[0]}</h2><p class="p" style="--i:2">${pr[1]}</p>
-        <div class="traits" style="--i:3"><div><span>Habitat</span><b>${A}, ${d.day}s ${d.peak}</b></div><div><span>Superpower</span><b>${pr[2]}</b></div><div><span>Thumb distance</span><b>${dist}</b></div></div></div>
+        <div class="traits" style="--i:3"><div><span>Habitat</span><b>${AC}, ${d.day}s ${d.peak}</b></div><div><span>Superpower</span><b>${pr[2]}</b></div><div><span>Thumb distance</span><b>${dist}</b></div></div></div>
     </div>`});
   }
   S.push({auto:1,min:9000,v:'B',bg:'#0b0b0d',ink:'#c8f03c',glow:1,scene:{hor:.82,amp:.14,sun:'#c8f03c'},html:`
@@ -684,7 +698,7 @@ function build(d){
     <div class="mega r" style="--i:2;color:var(--lime)" data-count="${Math.round(d.useful.h)}">0</div>
     <h2 class="h r" style="--i:3">${GOOD[st.app][0]}</h2>
     <p class="p r" style="--i:4">${GOOD[st.app][1]}</p>
-    <p class="src r" style="--i:5">That's ${Math.round(d.useful.pct)}% of your ${A} time.</p>`});
+    <p class="src r" style="--i:5">That's ${Math.round(d.useful.pct)}% of your ${GEN?'phone':A} time.</p>`});
   if(st.feel&&FEELS[st.feel]){const f=FEELS[st.feel](d,A);
   S.push({auto:1,min:9000,ctr:1,v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.3,lt:1,html:`
     <p class="k r" style="--i:0">On your phone, you told us</p>
@@ -699,7 +713,7 @@ function build(d){
         <p class="sk r" style="--i:0">${N}'s 2026, unwrapped</p>
         <div class="smega r" style="--i:1">${nf(d.year)} h</div>
         <p class="sk r" style="--i:2">on the phone this year</p>
-        <dl class="r" style="--i:3"><dt>Top app</dt><dd>${A} · ${nf(d.top)} h</dd><dt>Mostly</dt><dd>${esc(big)}</dd><dt>Status</dt><dd>It's complicated</dd><dt>Peak</dt><dd>${d.day}s, ${d.peak}</dd></dl>
+        <dl class="r" style="--i:3"><dt>${GEN?'Feeds and apps':'Top app'}</dt><dd>${GEN?'':A+' · '}${nf(d.top)} h</dd><dt>Mostly</dt><dd>${esc(big)}</dd><dt>Status</dt><dd>It's complicated</dd><dt>Peak</dt><dd>${d.day}s, ${d.peak}</dd></dl>
         ${KIOSK?`<div class="jc r" style="--i:4"><div class="q" id="qr3"></div><div><b>Want your own year?</b><span id="nxt">Scan to join the line.</span></div></div>`:''}<div class="facts r" style="--i:4"${KIOSK?' hidden':''}>
           <button type="button" class="pri" id="replay">Watch again</button>
           <button type="button" id="next">Start over</button>
@@ -912,7 +926,7 @@ async function poll(){
 function callUp(r){
   busy=true;playing=r;played.add(r.id);ending=false;
   queueCall('start_entry',r.id);
-  st.name=String(r.name||'friend').slice(0,24);st.h=Math.max(.5,Math.min(16,+r.daily||3));st.app=APPS[r.app]?r.app:'Instagram';
+  st.name=String(r.name||'friend').slice(0,24);st.h=Math.max(.5,Math.min(16,+r.daily||3));st.app=APPS[r.app]?r.app:'Other';
   st.books=r.books==null?NaN:Math.max(0,Math.min(500,+r.books));st.v='B';st.feel=FEELS[r.feel]?r.feel:null;demo=false;
   const c=$('#callup');$('#cname').textContent=st.name;c.classList.add('on');auStart();
   let n=5;$('#ccount').textContent=n;
@@ -926,7 +940,7 @@ const DEMO=['Alex','Mia','Noah','Lea','Ben','Sofia','Elias','Hannah','Jakob','Em
 function startDemo(){
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   demo=true;playing=null;ending=false;
-  st.name=pick(DEMO);st.h=Math.round((2+Math.random()*6)*4)/4;st.app=pick(Object.keys(APPS));
+  st.name=pick(DEMO);st.h=Math.round((2+Math.random()*6)*4)/4;st.app=pick(Object.keys(APPS).filter(a=>a!=='Other'));
   st.books=Math.floor(Math.random()*9);st.feel=pick(['yes','some','no',null]);st.v='B';
   open();
 }
