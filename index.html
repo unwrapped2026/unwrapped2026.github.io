@@ -656,7 +656,7 @@ function build(d){
   const km=Math.round(d.year*d.mPerH/1000),CITIES=[['Baden',30],['Wiener Neustadt',50],['St. Pölten',65],['Bratislava',80],['Brno',140],['Linz',185],['Graz',200],['Budapest',245],['Salzburg',300],['Prague',330],['Zagreb',370],['Ljubljana',380],['Munich',435],['Venice',600]];
   /* the city whose road distance from Vienna is closest to the thumb distance */
   const city=CITIES.reduce((a,c)=>Math.abs(c[1]-km)<Math.abs(a[1]-km)?c:a);
-  const dist=km<20?`That's ${nf(km/.105)} football pitches.`:`${city[1]} km from Vienna to ${city[0]}.`;
+  const dist=km<20?`${nf(km/.105)} football pitches you scrolled.`:`${city[1]} km you scrolled, from Vienna to ${city[0]}.`;
   const P1=7000,P2=13500; /* persona: intro until P1, shuffle until P2, then reveal */
   const STEPS=[];{let c=0,iv=180;while(c<P2-P1-900){STEPS.push(c);c+=iv;iv*=1.06}}
   const FL=['#0b0b0d','#1d0b22','#0b1638','#26090f','#0b2016','#1d1a0b'];
