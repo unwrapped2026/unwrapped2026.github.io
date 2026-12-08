@@ -29,7 +29,6 @@ create table entries (
 alter table entries enable row level security;
 create policy "read"   on entries for select using (true);
 create policy "join"   on entries for insert with check (status = 'waiting');
-create policy "played" on entries for update using (true) with check (status in ('playing','played'));
 
 -- anonymous research tally: no names, not readable with the public key
 create table tally (
@@ -43,22 +42,38 @@ alter table tally enable row level security;
 grant usage on schema public to anon;
 grant select (id, name, daily, app, books, feel, status) on entries to anon;
 grant insert (name, daily, app, books, feel) on entries to anon;
-grant update (status) on entries to anon;
 
--- after a story: copy books and feeling into the tally, then remove them from the entry
-create or replace function finish_entry(eid bigint) returns void
+-- screen key: only the big screen may start and finish turns. Pick your own word.
+create table screen_key (k text not null);
+alter table screen_key enable row level security;
+revoke all on screen_key from anon, authenticated;
+insert into screen_key values ('<your screen key>');
+
+create or replace function start_entry(eid bigint, k text) returns void
 language plpgsql security definer set search_path = public as $$
 begin
+  if not exists (select 1 from screen_key s where s.k = start_entry.k) then raise exception 'wrong screen key'; end if;
+  update entries set status = 'playing' where id = eid and status = 'waiting';
+end $$;
+
+-- after a story: copy books and feeling into the tally, then remove them from the entry
+create or replace function finish_entry(eid bigint, k text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from screen_key s where s.k = finish_entry.k) then raise exception 'wrong screen key'; end if;
   insert into tally (app, daily, books, feel)
     select app, daily, books, feel from entries where id = eid and status <> 'played';
   update entries set status = 'played', books = null, feel = null where id = eid;
 end $$;
-revoke all on function finish_entry(bigint) from public;
-grant execute on function finish_entry(bigint) to anon;
+revoke all on function start_entry(bigint, text) from public;
+revoke all on function finish_entry(bigint, text) from public;
+grant execute on function start_entry(bigint, text) to anon;
+grant execute on function finish_entry(bigint, text) to anon;
 ```
 
 What this means:
 - The public key in `config.js` can read only name, hours, app and queue status of finished visitors. Books and feeling exist only while someone waits in line.
+- Only the big screen can start and finish turns, because it knows the screen key. Phones can only join. The key is never in this repo: on the exhibition computer, open the screen once as `https://unwrapped2026.github.io/?key=YOURKEY`. It is remembered there and removed from the address bar. To change the key: `update screen_key set k = 'newword';`
 - The `tally` table holds books and feeling without names. Only you can see it, in **Table Editor → tally**.
 - To export results, open a table in **Table Editor** and choose **Export → CSV**.
 - After the exhibition, delete everything with `delete from entries; delete from tally;`.
