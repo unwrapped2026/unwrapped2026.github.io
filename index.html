@@ -278,7 +278,7 @@ canvas#topo{transition:opacity .3s}
 /* corner badge during stories: anyone walking by can join */
 .joinbadge{display:none;position:absolute;right:max(3vw,24px);bottom:3vh;z-index:6;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:22px;background:#0b0b0dd9;border:1.5px solid #2c2c31;color:#f4f1ea;text-shadow:none;pointer-events:none}
 .kiosk #story.open .joinbadge{display:flex}
-.kiosk #story.open.onlast .joinbadge{right:auto;left:max(7vw,48px)}
+.kiosk #story.open.onlast .joinbadge{display:none}
 /* keep the bottom strip free for the badge so it never covers a slide */
 .kiosk.desk #story.open:not(.onlast) .slide{padding-bottom:calc(3vh + clamp(96px,5.5vw + 24px,120px) + 16px)}
 .joinbadge .q{width:clamp(72px,5.5vw,96px);aspect-ratio:1;background:#f4f1ea;border-radius:12px;padding:7px}
@@ -314,6 +314,7 @@ canvas#topo{transition:opacity .3s}
 .cl b{display:block;font-weight:900}
 .cl span{color:#8d8981;font-variant-numeric:tabular-nums}
 .slide.books{overflow:hidden}
+.bvr .cols{order:-1}
 .facts[hidden]{display:none!important}
 .kiosk .hint{display:none!important}
 .board li.empty{display:block}
@@ -322,6 +323,25 @@ canvas#topo{transition:opacity .3s}
 .atl h1{font-size:clamp(56px,5.6vw,104px)}
 .atl .lede{max-width:30ch}
 .qrbox p{max-width:22ch}
+
+/* ---------- last slide, round 3 ---------- */
+.slide.last .fin{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:min(6vw,110px)}
+.slide.last .sum{justify-content:center}
+.slide.last .sk{font-size:clamp(20px,1.6vw,26px)}
+.slide.last .smega{font-size:clamp(84px,8.5vw,170px);margin:10px 0 8px}
+.slide.last .sum dl{margin-top:34px;gap:16px 28px;font-size:clamp(19px,1.5vw,25px)}
+.jc{display:flex;align-items:center;gap:22px;margin-top:clamp(28px,4vh,48px);padding:16px 26px 16px 16px;border-radius:24px;background:#0b0b0dcc;border:1.5px solid #2c2c31;align-self:flex-start;text-shadow:none}
+.jc .q{width:clamp(110px,8vw,150px);aspect-ratio:1;background:#f4f1ea;border-radius:14px;padding:8px;flex:none}
+.jc .q svg{width:100%;height:100%;display:block}
+.jc b{display:block;white-space:nowrap;font-size:clamp(24px,2vw,34px);font-weight:900;color:var(--lime);font-variation-settings:"wdth" 112;letter-spacing:-.01em}
+.jc span{display:block;margin-top:6px;font-size:clamp(16px,1.25vw,21px);color:#d9d5cc;max-width:22ch}
+.slide.last .board{align-self:center;height:auto;max-height:100%;padding:clamp(24px,2.2vw,36px)}
+.bhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+.slide.last .bhead .bsub{margin:0;font-size:clamp(16px,1.2vw,20px);color:var(--lime);font-weight:700;white-space:nowrap}
+.slide.last .board ol{flex:0 1 auto}
+.slide.last .board li:nth-child(1) b{color:#ffd84a}.slide.last .board li:nth-child(2) b{color:#d9d5cc}.slide.last .board li:nth-child(3) b{color:#ff9a5a}
+.slide.last .board li.me b{color:var(--dk)}
+.slide.last .bnote:empty{display:none}
 </style>
 </head>
 <body>
@@ -634,7 +654,7 @@ function build(d){
   const km=Math.round(d.year*d.mPerH/1000),CITIES=[['Baden',30],['Wiener Neustadt',50],['St. Pölten',65],['Bratislava',80],['Brno',140],['Linz',185],['Graz',200],['Budapest',245],['Salzburg',300],['Prague',330],['Zagreb',370],['Ljubljana',380],['Munich',435],['Venice',600]];
   /* the city whose road distance from Vienna is closest to the thumb distance */
   const city=CITIES.reduce((a,c)=>Math.abs(c[1]-km)<Math.abs(a[1]-km)?c:a);
-  const dist=km<20?`That's ${nf(km/.105)} football pitches.`:`About Vienna to ${city[0]}.`;
+  const dist=km<20?`That's ${nf(km/.105)} football pitches.`:`${city[1]} km from Vienna to ${city[0]}.`;
   const P1=7000,P2=13500; /* persona: intro until P1, shuffle until P2, then reveal */
   const STEPS=[];{let c=0,iv=180;while(c<P2-P1-900){STEPS.push(c);c+=iv;iv*=1.06}}
   const FL=['#0b0b0d','#1d0b22','#0b1638','#26090f','#0b2016','#1d1a0b'];
@@ -680,14 +700,13 @@ function build(d){
         <div class="smega r" style="--i:1">${nf(d.year)} h</div>
         <p class="sk r" style="--i:2">on the phone this year</p>
         <dl class="r" style="--i:3"><dt>Top app</dt><dd>${A} · ${nf(d.top)} h</dd><dt>Mostly</dt><dd>${esc(big)}</dd><dt>Status</dt><dd>It's complicated</dd><dt>Peak</dt><dd>${d.day}s, ${d.peak}</dd></dl>
-        ${KIOSK?`<p class="nxt r" style="--i:4" id="nxt"></p>`:''}<div class="facts r" style="--i:4"${KIOSK?' hidden':''}>
+        ${KIOSK?`<div class="jc r" style="--i:4"><div class="q" id="qr3"></div><div><b>Want your own year?</b><span id="nxt">Scan to join the line.</span></div></div>`:''}<div class="facts r" style="--i:4"${KIOSK?' hidden':''}>
           <button type="button" class="pri" id="replay">Watch again</button>
           <button type="button" id="next">Start over</button>
         </div>
       </div>
       <section class="board r" style="--i:2" aria-label="Leaderboard">
-        <h3>Leaderboard</h3>
-        <p class="bsub" id="bsub">Saving your year...</p>
+        <div class="bhead"><h3>Leaderboard</h3><p class="bsub" id="bsub">Saving your year...</p></div>
         <ol id="blist"></ol>
         <p class="bnote" id="bnote"></p>
       </section>
@@ -703,6 +722,7 @@ function open(){
   data=calc();S=build(data);
   slidesEl.innerHTML=S.map((s,i)=>`<div class="slide${s.lt?' lt':''}${s.ctr?' ctr':''}${s.fin?' last':''}" data-i="${i}">${s.html}</div>`).join('');
   barsEl.innerHTML=S.map(()=>'<i><b></b></i>').join('');
+  {const q3=$('#qr3'),q=$('#qr');if(q3&&q)q3.innerHTML=q.innerHTML}
   /* time on screen grows with the amount of text on the slide */
   const wc=e=>e?(e.textContent.match(/[A-Za-z0-9€%]\S*/g)||[]).length:0;
   S.forEach((s,i)=>{if(!s.auto)return;const el=slidesEl.children[i];
@@ -826,7 +846,7 @@ async function saveAndLoad(){
     myId=null;
     try{const rows=await sb('entries?select=id,name,daily,app&status=eq.played&order=daily.desc&limit=500');renderBoard(rows.map(r=>({id:r.id,name:r.name,app:r.app,hours:hoursOf(r)})),'This was a sample year. Scan the code to see yours.')}
     catch(err){renderBoard([],'This was a sample year. Scan the code to see yours.')}
-    const n=$('#nxt');if(n)n.textContent='Want your own? Scan the code below.';
+    const n=$('#nxt');if(n)n.textContent='Scan to join. You could be next.';
     return;
   }
   if(KIOSK&&playing){
@@ -837,7 +857,7 @@ async function saveAndLoad(){
       renderBoard(rows.map(r=>({id:r.id,name:r.name,app:r.app,hours:hoursOf(r)})));
     }catch(err){renderBoard([{id:myId,name:st.name,app:st.app,hours:Math.round(data.year)}],'Leaderboard is offline right now.')}
     try{const q=await sb('entries?select=name&status=eq.waiting&order=id.asc&limit=1');nextName=q[0]?q[0].name:''}catch(err){nextName=''}
-    const n=$('#nxt');if(n)n.textContent=nextName?`Next up: ${nextName}. Get ready!`:'Want your own? Scan the code below.';
+    const n=$('#nxt');if(n)n.textContent=nextName?`Next up: ${nextName}. Scan to join the line.`:'Scan to join. You could be next.';
     return;
   }
   /* ?manual on this computer: kept in this browser only */
