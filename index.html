@@ -275,6 +275,16 @@ canvas#topo{transition:opacity .3s}
 .callup .p{font-size:clamp(20px,1.8vw,30px)}
 .callup .p b{display:inline-block;min-width:1.2ch;color:var(--lime)}
 .kiosk #close{display:none}
+.quote{font-size:calc(clamp(40px,4.6vw,76px)*var(--fs,1));font-weight:900;line-height:1;letter-spacing:-.03em;font-variation-settings:"wdth" 112;max-width:20ch;margin:18px auto 0}
+/* corner badge during stories: anyone walking by can join */
+.joinbadge{display:none;position:absolute;right:max(7vw,48px);bottom:5vh;z-index:6;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:22px;background:#0b0b0dd9;border:1.5px solid #2c2c31;color:#f4f1ea;text-shadow:none;pointer-events:none}
+.kiosk #story.open .joinbadge{display:flex}
+.kiosk #story.open.onlast .joinbadge{display:none}
+.joinbadge .q{width:clamp(96px,8vw,140px);aspect-ratio:1;background:#f4f1ea;border-radius:12px;padding:7px}
+.joinbadge .q svg{width:100%;height:100%;display:block}
+.joinbadge p{margin:0;font-size:clamp(15px,1.2vw,20px);line-height:1.25}
+.joinbadge b{display:block;white-space:nowrap;color:var(--lime);font-size:clamp(20px,1.7vw,28px);font-weight:900;font-variation-settings:"wdth" 112}
+.joinbadge small{display:block;margin-top:6px;color:#c9c5bd;font-size:clamp(14px,1vw,17px)}
 .kiosk.idle,.kiosk.idle *{cursor:none!important}
 .nxt{margin:26px 0 0;font-size:clamp(18px,1.5vw,24px);color:var(--lime);font-weight:700}
 /* ---------- semester grid ---------- */
@@ -321,7 +331,7 @@ canvas#topo{transition:opacity .3s}
     <div class="atl">
       <h1>Your 2026,<span>unwrapped.</span></h1>
       <p class="lede">Your year on the phone: the good, the weird and the forgettable. On this screen.</p>
-      <div class="qrbox"><div class="qr" id="qr"></div><p><b>Scan to join</b>Answer three questions on your phone, then watch this screen.</p></div>
+      <div class="qrbox"><div class="qr" id="qr"></div><p><b>Scan to join</b></p></div>
     </div>
     <div class="atr">
       <section class="board" aria-label="Up next"><h3>Up next</h3><ol id="qlist"></ol></section>
@@ -352,6 +362,7 @@ canvas#topo{transition:opacity .3s}
     <button class="snd" id="snd" type="button" aria-pressed="true">Sound on</button>
     <button class="x" id="close" type="button" aria-label="Close">×</button>
     <div id="slides"></div>
+    <div class="joinbadge" aria-hidden="true"><div class="q" id="qr2"></div><p><b>Scan to join</b><small id="jbs">Your year is next</small></p></div>
     <div class="hint">Click right to continue, left to go back, or use the arrow keys</div>
   </section>
 </div>
@@ -378,16 +389,30 @@ const APPS={
   X:{sh:.5,len:30,noun:'posts',w:[17,12,8,9,32,12,10],opens:41},
   Reddit:{sh:.5,len:35,noun:'posts',w:[14,18,5,3,24,22,14],opens:29}
 };
-const CATS=[
-  ['Ads and sponsored posts','var(--tan)'],
-  ['Videos that didn\'t stick','var(--lil)'],
-  ["Other people's highlight reels",'var(--pink)'],
-  ['Catching up on people from afar','#5ec8ff'],
-  ['Stuff that made you angry','#ff5a4e'],
-  ['Refreshing, just in case','#9a958c'],
-  ['Stuff you really enjoyed','var(--lime)']
-];
-const st={name:'Lena',h:4.25,app:'Instagram',v:'B',books:NaN};
+const CCOL=['var(--tan)','var(--lil)','var(--pink)','#5ec8ff','#ff5a4e','#9a958c','var(--lime)'];
+const CATN={
+  Instagram:['Ads and sponsored posts','Reels that didn\'t stick',"Other people's highlight reels",'Stalking stories from afar','Comparing yourself to strangers','Refreshing the feed, just in case','Stuff you really enjoyed'],
+  TikTok:['Ads and TikTok Shop','Videos swiped in 3 seconds','Trends you didn\'t care about','Lives you fell into','Comment section fights','"Just one more" videos','Stuff that made you laugh for real'],
+  YouTube:['Ads before the video','Autoplay you never chose','Shorts, one after another','Videos left on in the background','Comment section rabbit holes','Reaction videos to videos','Videos that taught you something'],
+  Snapchat:['Ads between stories','Snaps just to keep the streak','Stories of people you barely know','Checking the Snap Map','Drama in group chats','Spotlight videos','Snaps from friends that made your day'],
+  X:['Promoted posts','Doomscrolling the news','Hot takes you didn\'t ask for','Following drama from afar','Arguments in the replies','Refreshing for updates','Threads that taught you something'],
+  Reddit:['Promoted posts','Threads that went nowhere','Reposts you\'d seen before','Reading strangers\' problems','Arguments in the comments','Refreshing the front page','Answers that actually helped']
+};
+const GOOD={
+  Instagram:['hours you really enjoyed.','The baby photos from your cousin. The recipe you really cooked. The meme your mum still quotes. The DM that turned into a friendship.'],
+  TikTok:['hours that made you laugh for real.','The song you found before everyone else. The recipe that actually worked. The video you sent to five friends at 1 AM.'],
+  YouTube:['hours that taught you something.','The tutorial that saved your exam. The lecture you finally understood. The video that fixed your bike. The documentary you still talk about.'],
+  Snapchat:['hours with friends that made your day.','The voice note from a friend abroad. The snap that made you laugh out loud. Staying close to someone far away.'],
+  X:['hours that taught you something.','The news you really needed to know. The thread that changed your mind. The joke the whole internet shared for a day.'],
+  Reddit:['hours of answers that actually helped.','The thread that solved your exact problem. The advice you really took. The tiny community that got you.']
+};
+const st={name:'Lena',h:4.25,app:'Instagram',v:'B',books:NaN,feel:null};
+/* the answer from the phone, set against their own numbers */
+const FEELS={
+  yes:(d,A)=>['I feel pretty good about my screen time.',`That's ${nf(d.year)} hours, or ${Math.round(d.year/16/7)} weeks awake.`,'Still pretty good? Only you can say.'],
+  some:(d,A)=>['I feel mixed about my screen time.',`Out of ${nf(d.year)} hours, ${nf(d.useful.h)} were the good kind.`,'Which of the other hours would you keep?'],
+  no:(d,A)=>["I'd change some of it.",`Half an hour less a day frees up 180 hours next year.`,`That's about ${Math.round(180/8)} books, or ${Math.round(180/25)} ECTS. Your call.`]
+};
 
 /* ---------- setup ---------- */
 const appsEl=$('#apps');
@@ -411,7 +436,7 @@ function calc(){
   const rnd=()=>(seed=seed*16807%2147483647)/2147483647,J=(x,a)=>x*(1+(rnd()*2-1)*a),pickOf=a=>a[Math.floor(rnd()*a.length)];
   const P=APPS[st.app],year=st.h*365,top=year*Math.min(.8,J(P.sh,.12));
   const w=P.w.map(x=>J(x,.35)),tw=w.reduce((a,b)=>a+b,0);
-  const cats=CATS.map((c,i)=>({n:c[0],c:c[1],pct:w[i]/tw*100,h:top*w[i]/tw}));
+  const cats=CATN[st.app].map((n,i)=>({n,c:CCOL[i],pct:w[i]/tw*100,h:top*w[i]/tw}));
   const pm=Math.floor(rnd()*150)+5,peak=`${String(Math.floor(pm/60)).padStart(2,'0')}:${String(pm%60).padStart(2,'0')}`;
   return{P,year,top,cats,peak,rnd,J,pickOf,day:pickOf(['Sunday','Sunday','Monday','Wednesday','Thursday','Saturday']),
     opens:Math.round(J(P.opens,.25)),nightF:J(1,.2),streaks:3+Math.floor(rnd()*19),mPerH:J(50,.3),
@@ -602,9 +627,10 @@ function build(d){
     ['The Second Screen Pro','The film is on. The phone is on. You can tell us about neither.','Watching two things and remembering none']];
   const POOL=[PERS[st.app],ALT[st.app],...MORE[st.app],PERS[st.app],ALT[st.app],...MORE[st.app],...ANY];
   const pr=POOL[Math.floor(d.rnd()*POOL.length)],NAMES=[...Object.values(PERS),...Object.values(ALT),...Object.values(MORE).flat(),...ANY].map(x=>x[0]);
-  const km=Math.round(d.year*d.mPerH/1000),CITIES=[['Bratislava',80],['Brno',140],['Graz',200],['Budapest',245],['Salzburg',300],['Prague',330],['Munich',435],['Venice',600]];
-  let city=null;CITIES.forEach(c=>{if(km>=c[1])city=c});
-  const dist=city?`That's Vienna to ${city[0]}.`:`That's ${Math.round(km/.105)} football pitches.`;
+  const km=Math.round(d.year*d.mPerH/1000),CITIES=[['Baden',30],['Wiener Neustadt',50],['St. Pölten',65],['Bratislava',80],['Brno',140],['Linz',185],['Graz',200],['Budapest',245],['Salzburg',300],['Prague',330],['Zagreb',370],['Ljubljana',380],['Munich',435],['Venice',600]];
+  /* the city whose road distance from Vienna is closest to the thumb distance */
+  const city=CITIES.reduce((a,c)=>Math.abs(c[1]-km)<Math.abs(a[1]-km)?c:a);
+  const dist=km<20?`That's ${nf(km/.105)} football pitches.`:`About Vienna to ${city[0]} (${city[1]} km).`;
   const P1=7000,P2=13500; /* persona: intro until P1, shuffle until P2, then reveal */
   const STEPS=[];{let c=0,iv=180;while(c<P2-P1-900){STEPS.push(c);c+=iv;iv*=1.06}}
   const FL=['#0b0b0d','#1d0b22','#0b1638','#26090f','#0b2016','#1d1a0b'];
@@ -632,9 +658,16 @@ function build(d){
     <p class="k r" style="--i:0">You and ${A}: it's complicated</p>
     <h2 class="h r" style="--i:1">But plenty of it was worth it.</h2>
     <div class="mega r" style="--i:2;color:var(--lime)" data-count="${Math.round(d.useful.h)}">0</div>
-    <h2 class="h r" style="--i:3">hours you really enjoyed.</h2>
-    <p class="p r" style="--i:4">The voice note from a friend abroad. The recipe you really cooked. The tutorial that saved your exam. The meme your mum still quotes.</p>
+    <h2 class="h r" style="--i:3">${GOOD[st.app][0]}</h2>
+    <p class="p r" style="--i:4">${GOOD[st.app][1]}</p>
     <p class="src r" style="--i:5">That's ${Math.round(d.useful.pct)}% of your ${A} time.</p>`});
+  if(st.feel&&FEELS[st.feel]){const f=FEELS[st.feel](d,A);
+  S.push({auto:1,min:9000,ctr:1,v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.3,lt:1,html:`
+    <p class="k r" style="--i:0">On your phone, you told us</p>
+    <div class="quote r" style="--i:1">"${f[0]}"</div>
+    <div class="sp"></div>
+    <h2 class="h r" style="--i:2">${f[1]}</h2>
+    <p class="p r" style="--i:3">${f[2]}</p>`});}
   const big=st.v==='B'?d.biggest.n:'Scrolling';
   S.push({fin:1,v:'AB',bg:'#0b0b0d',ink:'#ff3d8b',glow:1,dur:KIOSK?22000:0,scene:{hor:.9,amp:.1,sun:'#ff3d8b',nosun:1},html:`
     <div class="fin">
@@ -673,7 +706,7 @@ function open(){
     else s.dur=Math.max(s.min||6000,2600+wc(el)*330)});
   slidesEl.children[S.findIndex(s=>s.books)]?.classList.add('books');
   $('#setup').style.display='none';showAttract(false);$('#story').classList.add('open');
-  saved=false;st.feel=null;bindSlideControls();storyOpen=true;auStart();go(0);
+  saved=false;if(!KIOSK)st.feel=null;bindSlideControls();storyOpen=true;auStart();go(0);
 }
 function closeStory(){storyOpen=false;setVol();cancelAnimationFrame(raf);$('#story').classList.remove('open');if(KIOSK)showAttract(true);else $('#setup').style.display='';setLook(HOME)}
 let tapX=-1,tapY=-1,washT=0;
@@ -711,7 +744,7 @@ function go(i){
   const els=slidesEl.children;
   [...els].forEach((el,k)=>{el.classList.remove('on','flip','ph1','ph2','ph3','hot');if(k===i){void el.offsetWidth;el.classList.add('on')}});
   auMood(S[i].dark?'dark':'bright');
-  $('#story').classList.toggle('first',i===0);
+  $('#story').classList.toggle('first',i===0);$('#story').classList.toggle('onlast',i===S.length-1);
   if(i===S.length-1&&!saved){saved=true;saveAndLoad()}
   [...barsEl.children].forEach((b,k)=>b.firstChild.style.width=k<i?'100%':'0%');
   if(AU.ctx)AU.bus.gain.setTargetAtTime(1,AU.ctx.currentTime,.2);
@@ -770,7 +803,7 @@ function countUp(el){
   step(t);
 }
 /* ---------- queue and leaderboard: Supabase (config.js) ---------- */
-let saved=false,myId=null,ending=false,playing=null,busy=false,nextName='';
+let saved=false,myId=null,ending=false,playing=null,busy=false,nextName='',demo=false,idleSince=Date.now();
 const CFG=window.UNWRAP_CONFIG||{};
 const sb=(path,opt={})=>fetch(CFG.url+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({apikey:CFG.key,'Content-Type':'application/json'},opt.headers||{})}))
   .then(async r=>{const t=await r.text();if(!r.ok)throw new Error(r.status+' '+t);return t?JSON.parse(t):null});
@@ -785,6 +818,13 @@ function renderBoard(rows,note){
   const m=list.querySelector('.me');if(m)list.scrollTop=Math.max(0,m.offsetTop-list.clientHeight/2+m.offsetHeight/2);
 }
 async function saveAndLoad(){
+  if(KIOSK&&demo){
+    myId=null;
+    try{const rows=await sb('entries?select=id,name,daily,app&status=eq.played&order=daily.desc&limit=500');renderBoard(rows.map(r=>({id:r.id,name:r.name,app:r.app,hours:hoursOf(r)})),'This was a sample year. Scan the code to see yours.')}
+    catch(err){renderBoard([],'This was a sample year. Scan the code to see yours.')}
+    const n=$('#nxt');if(n)n.textContent='Want your own? Scan the code on the next screen.';
+    return;
+  }
   if(KIOSK&&playing){
     myId=playing.id;
     try{await sb('entries?id=eq.'+playing.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'played'})})}catch(err){}
@@ -810,7 +850,7 @@ function showAttract(on){attractEl.classList.toggle('show',KIOSK&&on)}
 function makeQR(){
   const el=$('#qr');if(!el||typeof qrcode!=='function')return;
   const u=new URL('join.html',location.href);u.search='';u.hash='';
-  const q=qrcode(0,'M');q.addData(u.href);q.make();el.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});
+  const q=qrcode(0,'M');q.addData(u.href);q.make();el.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});const e2=$('#qr2');if(e2)e2.innerHTML=el.innerHTML;
   el.title=u.href;
 }
 function renderAttract(queue,board){
@@ -824,23 +864,35 @@ async function poll(){
   if(!KIOSK)return;
   if(!CFG.url||!CFG.key){kstat('Missing config.js: add your Supabase address and key.',true);return}
   try{
-    const queue=(await sb('entries?select=id,name,daily,app,books,status&status=in.(waiting,playing)&order=id.asc&limit=10')).filter(r=>!played.has(r.id));
+    const queue=(await sb('entries?select=id,name,daily,app,books,feel,status&status=in.(waiting,playing)&order=id.asc&limit=10')).filter(r=>!played.has(r.id));
     if(!storyOpen&&!busy){const board=await sb('entries?select=id,name,daily,app&status=eq.played&order=daily.desc&limit=8');renderAttract(queue,board)}
     kstat(AU.ctx&&AU.ctx.state!=='running'?'Click anywhere once to turn the sound on.':'');
+    if(demo&&storyOpen&&queue.length){demo=false;closeStory()}
     if(!playing&&!busy&&!storyOpen&&queue.length)callUp(queue[0]);
+    else if(!playing&&!busy&&!storyOpen&&!queue.length&&Date.now()-idleSince>15000)startDemo();
+    const wq=queue.filter(r=>r.status==='waiting').length,j=$('#jbs');if(j)j.textContent=demo?'This is a sample. Yours is next.':wq?`${wq} in line. Join them.`:'Nobody in line. You\'re next.';
   }catch(err){kstat('Can\'t reach the queue. Check the internet connection.',true)}
 }
 function callUp(r){
   busy=true;playing=r;played.add(r.id);ending=false;
   sb('entries?id=eq.'+r.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'playing'})}).catch(()=>{});
   st.name=String(r.name||'friend').slice(0,24);st.h=Math.max(.5,Math.min(16,+r.daily||3));st.app=APPS[r.app]?r.app:'Instagram';
-  st.books=r.books==null?NaN:Math.max(0,Math.min(500,+r.books));st.v='B';
+  st.books=r.books==null?NaN:Math.max(0,Math.min(500,+r.books));st.v='B';st.feel=FEELS[r.feel]?r.feel:null;demo=false;
   const c=$('#callup');$('#cname').textContent=st.name;c.classList.add('on');auStart();
   let n=5;$('#ccount').textContent=n;
   const iv=setInterval(()=>{n--;$('#ccount').textContent=Math.max(n,1);if(n<=0){clearInterval(iv);c.classList.remove('on');open();busy=false}},1000);
 }
 function finishWrap(){
-  setTimeout(()=>{closeStory();playing=null;poll()},400);
+  setTimeout(()=>{closeStory();playing=null;demo=false;idleSince=Date.now();poll()},400);
+}
+/* nobody in line: play a sample year so the screen never stands still */
+const DEMO=['Alex','Mia','Noah','Lea','Ben','Sofia','Elias','Hannah','Jakob','Emma','Luca','Nina'];
+function startDemo(){
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  demo=true;playing=null;ending=false;
+  st.name=pick(DEMO);st.h=Math.round((2+Math.random()*6)*4)/4;st.app=pick(Object.keys(APPS));
+  st.books=Math.floor(Math.random()*9);st.feel=pick(['yes','some','no',null]);st.v='B';
+  open();
 }
 
 
