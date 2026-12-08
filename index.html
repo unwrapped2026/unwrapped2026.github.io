@@ -278,7 +278,7 @@ canvas#topo{transition:opacity .3s}
 /* corner badge during stories: anyone walking by can join */
 .joinbadge{display:none;position:absolute;right:max(3vw,24px);bottom:3vh;z-index:6;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:22px;background:#0b0b0dd9;border:1.5px solid #2c2c31;color:#f4f1ea;text-shadow:none;pointer-events:none}
 .kiosk #story.open .joinbadge{display:flex}
-.kiosk #story.open.onlast .joinbadge{display:none}
+.kiosk #story.open.onlast .joinbadge{right:auto;left:max(7vw,48px)}
 /* keep the bottom strip free for the badge so it never covers a slide */
 .kiosk.desk #story.open:not(.onlast) .slide{padding-bottom:calc(3vh + clamp(96px,5.5vw + 24px,120px) + 16px)}
 .joinbadge .q{width:clamp(72px,5.5vw,96px);aspect-ratio:1;background:#f4f1ea;border-radius:12px;padding:7px}
@@ -826,7 +826,7 @@ async function saveAndLoad(){
     myId=null;
     try{const rows=await sb('entries?select=id,name,daily,app&status=eq.played&order=daily.desc&limit=500');renderBoard(rows.map(r=>({id:r.id,name:r.name,app:r.app,hours:hoursOf(r)})),'This was a sample year. Scan the code to see yours.')}
     catch(err){renderBoard([],'This was a sample year. Scan the code to see yours.')}
-    const n=$('#nxt');if(n)n.textContent='Want your own? Scan the code on the next screen.';
+    const n=$('#nxt');if(n)n.textContent='Want your own? Scan the code below.';
     return;
   }
   if(KIOSK&&playing){
@@ -837,7 +837,7 @@ async function saveAndLoad(){
       renderBoard(rows.map(r=>({id:r.id,name:r.name,app:r.app,hours:hoursOf(r)})));
     }catch(err){renderBoard([{id:myId,name:st.name,app:st.app,hours:Math.round(data.year)}],'Leaderboard is offline right now.')}
     try{const q=await sb('entries?select=name&status=eq.waiting&order=id.asc&limit=1');nextName=q[0]?q[0].name:''}catch(err){nextName=''}
-    const n=$('#nxt');if(n)n.textContent=nextName?`Next up: ${nextName}. Get ready!`:'Want your own? Scan the code on the next screen.';
+    const n=$('#nxt');if(n)n.textContent=nextName?`Next up: ${nextName}. Get ready!`:'Want your own? Scan the code below.';
     return;
   }
   /* ?manual on this computer: kept in this browser only */
