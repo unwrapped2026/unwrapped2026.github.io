@@ -25,7 +25,7 @@ label,.lab{font-size:14px;font-weight:700;letter-spacing:.02em;color:#d9d5cc}
 .opt{font-weight:400;color:#8d8981}
 input[type=text],input[type=number]{width:100%;min-height:54px;border-radius:16px;border:1.5px solid #3a3a40;background:#141417;color:var(--ink);font:inherit;font-size:19px;padding:0 16px}
 input:focus-visible,button:focus-visible{outline:2.5px solid var(--lime);outline-offset:2px}
-.hrs{display:flex;justify-content:space-between;align-items:baseline}
+.hrs{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .hrs b{font-size:28px;font-weight:900;font-variation-settings:"wdth" 112;color:var(--lime)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--lime) var(--p,40%),#2c2c31 var(--p,40%))}
@@ -46,6 +46,7 @@ details[open] summary::after{content:'–'}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #3a3a40;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--dk);border-color:var(--ink);font-weight:700}
+.hm{display:flex;align-items:baseline;gap:6px}.hm input{width:2.6ch;padding:4px 6px;font:900 30px/1 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 112;color:var(--lime);background:#141417;border:1.5px solid #3a3a40;border-radius:10px;text-align:center;-moz-appearance:textfield}.hm input::-webkit-inner-spin-button,.hm input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.hm span{color:#8d8981;font-size:15px;margin-right:6px}
 .step{display:flex;align-items:center;gap:12px}
 .step button{width:54px;height:54px;border-radius:50%;border:1.5px solid #3a3a40;background:#141417;color:var(--ink);font-size:26px;cursor:pointer}
 .step output{min-width:3ch;text-align:center;font-size:30px;font-weight:900;font-variation-settings:"wdth" 112}
@@ -84,8 +85,10 @@ details[open] summary::after{content:'–'}
       <div class="field"><label for="nm">First name</label><input type="text" id="nm" autocomplete="given-name" maxlength="20" required></div>
 
       <div class="field">
-        <div class="hrs"><label for="hr" class="lab">Average screen time per day</label><b id="hrv">4 h</b></div>
-        <input type="range" id="hr" min="0.5" max="12" step="0.25" value="4">
+        <div class="hrs"><label for="hr" class="lab">Average screen time per day</label>
+          <div class="hm"><input type="number" id="hh" inputmode="numeric" min="0" max="16" value="4" aria-label="Hours"><span>h</span><input type="number" id="mm" inputmode="numeric" min="0" max="59" value="0" aria-label="Minutes"><span>min</span></div></div>
+        <input type="range" id="hr" min="0" max="16" step="any" value="4" aria-label="Screen time per day">
+        <p class="tip" style="margin:-4px 0 0">Slide, or type the exact time from your phone.</p>
         <details id="help">
           <summary>Where do I find this?</summary>
           <div class="tabs" role="tablist">
@@ -158,9 +161,15 @@ const APPS=['Instagram','TikTok','YouTube','Snapchat','X','Reddit','Other'];
 const st={h:4,app:'',books:0,feel:null};
 
 /* hours */
-const hr=$('#hr'),fmtH=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return H?(M?`${H} h ${String(M).padStart(2,'0')}`:`${H} h`):`${M} min`};
-const syncHr=()=>{st.h=+hr.value;$('#hrv').textContent=fmtH(st.h);hr.style.setProperty('--p',((st.h-.5)/11.5*100)+'%')};
-hr.addEventListener('input',syncHr);syncHr();
+/* screen time: slider for a quick guess, hour and minute boxes for the exact number. 5 min to 16 h. */
+const hr=$('#hr'),hh=$('#hh'),mm=$('#mm');
+const setH=(h,from)=>{h=Math.max(0,Math.min(16,h));const tot=Math.round(h*60);st.h=Math.round(tot/60*100)/100;
+  if(from!=='slider')hr.value=tot/60;hr.style.setProperty('--p',(tot/60/16*100)+'%');
+  if(from!=='box'){hh.value=Math.floor(tot/60);mm.value=tot%60}};
+hr.addEventListener("input",()=>setH(Math.round(+hr.value*12)/12,"slider"));
+[hh,mm].forEach(e=>{e.addEventListener('input',()=>{let H=parseInt(hh.value,10)||0,M=parseInt(mm.value,10)||0;if(H>16){H=16;hh.value=16}if(M>59){M=59;mm.value=59}if(H===16&&M){M=0;mm.value=0}setH(H+M/60,'box')});
+  e.addEventListener('focus',()=>e.select());e.addEventListener('blur',()=>{if(e.value==='')e.value=0})});
+setH(4);
 /* help tabs: open the right phone first */
 const isAndroid=/android/i.test(navigator.userAgent);
 const setOS=os=>{document.querySelectorAll('[data-os]').forEach(e=>{if(e.classList.contains('chip'))e.setAttribute('aria-pressed',e.dataset.os===os);else e.classList.toggle('on',e.dataset.os===os)})};
@@ -182,6 +191,7 @@ $('#form').addEventListener('submit',async e=>{
   e.preventDefault();const err=$('#err');err.textContent='';
   const name=$('#nm').value.trim();
   if(!name){err.textContent='Add your first name.';$('#nm').focus();return}
+  if(st.h<1/12){err.textContent='Add your screen time per day (at least 5 minutes).';return}
   if(!st.app){err.textContent='Pick your most used app.';return}
   if(!$('#ok').checked){err.textContent='Please tick the box to agree, or ask us at the stand.';$('#ok').focus();return}
   const go=$('#go');go.disabled=true;go.textContent='Joining...';
@@ -199,11 +209,11 @@ async function track(){
     const me=(await sb('entries?select=id,name,status&id=eq.'+myId))[0];
     if(!me){reset();return}
     if(me.status==='waiting'){
-      const ahead=await sb('entries?select=id&status=in.(waiting,playing)&id=lt.'+myId);
-      const n=ahead.length+1;document.body.classList.toggle('live',n<=1);
+      const ahead=await sb('entries?select=id,status&status=in.(waiting,playing)&id=lt.'+myId),busyNow=ahead.some(r=>r.status==='playing');
+      const n=ahead.filter(r=>r.status==='waiting').length+1;document.body.classList.toggle('live',n<=1);
       $('#dk').textContent='You\'re in line';$('#dbig').textContent='#'+n;
       $('#dh').textContent=n<=1?'You\'re next. Look up!':'Keep an eye on the big screen.';
-      $('#dp').textContent=n<=1?'Your year starts as soon as the current one ends.':`${n-1} ${n===2?'person is':'people are'} ahead of you. We'll show your name right before your year starts.`;
+      $('#dp').textContent=n<=1?(busyNow?'One year is playing right now. Yours starts as soon as it ends.':'Your year starts in a moment.'):`${n-1} ${n===2?'person is':'people are'} ahead of you. We'll show your name right before your year starts.`;
     }else if(me.status==='playing'){
       document.body.classList.add('live');$('#dk').textContent='Now playing';$('#dbig').textContent='▶';
       $('#dh').textContent=`It's your year, ${me.name}.`;$('#dp').textContent='Eyes on the big screen.';
