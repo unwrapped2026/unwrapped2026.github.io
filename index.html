@@ -296,6 +296,28 @@ canvas#topo{transition:opacity .3s}
 @keyframes fillc{0%{background:#26262b;transform:scale(1)}50%{transform:scale(1.25)}100%{background:var(--lime);transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.slide.on .ects i.on{animation:none;background:var(--lime)}}
 @keyframes pop{from{transform:scale(0);opacity:0}}
+/* ---------- your day in 8 seconds ---------- */
+.dday{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6vw;align-items:center;width:100%;max-width:none!important}
+.ddt{max-width:760px}
+.dclock{font:700 calc(clamp(80px,11vw,190px)*var(--fs,1)) "IBM Plex Mono",ui-monospace,monospace;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.dlab{margin:0 0 18px;font-weight:700;font-size:clamp(18px,1.6vw,26px)}
+.dl{position:relative;height:clamp(26px,2.6vw,40px);border-radius:10px;background:#0b0b0d26;margin:0 0 30px}
+.dl i{position:absolute;top:0;bottom:0;width:0;background:#0b0b0d;border-radius:4px}
+.dl b{position:absolute;top:calc(100% + 6px);font-size:clamp(13px,1vw,16px);font-weight:700}
+.dl b:last-child{right:0}
+.dfin{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.slide.done .dfin{opacity:1;transform:none}
+.dphn{height:min(64vh,680px)}
+.dphn .phn{background:linear-gradient(140deg,#25252c 0%,#0b0b0d 45%,#16161b 100%)}
+.dphn .phn .nt{background:#000}
+.dphn .scr{position:absolute;inset:0;opacity:0;transition:opacity .12s;background:linear-gradient(180deg,var(--c,#ff3d8b),#0b0b0d 140%);overflow:hidden;padding:16% 9% 0;display:flex;flex-direction:column;gap:5%}
+.dphn.on .scr{opacity:1}
+.dphn .scr i{display:block;flex:none;height:22%;border-radius:14px;background:#ffffff40;animation:dfeed .9s linear infinite}
+.dphn .scr i:nth-child(odd){height:9%;background:#ffffff26}
+@keyframes dfeed{to{transform:translateY(-120%)}}
+.slide.done .dphn .phn{box-shadow:0 0 0 0 transparent}
+@media(max-width:900px){.dday{grid-template-columns:minmax(0,1fr)}.dphn{height:36vh;justify-self:center}}
+@media(prefers-reduced-motion:reduce){.dphn .scr i{animation:none}}
 /* ---------- years of your life ---------- */
 .life{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;width:min(100%,760px);margin:22px 0 14px}
 .life .lr{display:grid;grid-template-rows:repeat(6,1fr);gap:clamp(4px,.5vw,8px);font-weight:800;font-size:clamp(13px,1vw,17px);align-items:center}
@@ -357,6 +379,7 @@ canvas#topo{transition:opacity .3s}
 .facts[hidden]{display:none!important}
 .kiosk .hint{display:none!important}
 .board li.empty{display:block}
+.kiosk .slide.ctr .src{max-width:min(720px,calc(100vw - 800px))!important;margin-left:auto;margin-right:auto}
 .board li.pin{position:sticky;z-index:2;background:#141417}
 .board li.pin.me{background:var(--lime)}
 .board li.pinlast{box-shadow:0 10px 12px -8px #000c;border-bottom:1.5px solid #3a3a40}
@@ -536,15 +559,34 @@ function build(d){
     <div class="mega l r" style="--i:2">${fmt(st.h).replace(' min','m').replace(' h','h')}</div>
     <h2 class="h r" style="--i:3">a day on your phone.</h2>
     <p class="p r" style="--i:4">That's ${nf(d.year)} hours this year, and about ${Math.round(d.pick)} pick-ups a day. Let's see where all that time went.</p>`});
-  {const LIFE=60,yrs=st.h/16*LIFE,ny=Math.min(LIFE,Math.round(yrs)),pct=Math.round(st.h/16*100);
-  const cells=Array.from({length:LIFE},(_,i)=>`<i class="${i<ny?'on':''}" style="--k:${i*70}ms"></i>`).join('');
-  const rows=Array.from({length:6},(_,r)=>`<span>${20+r*10}s</span>`).join('');
-  S.push({auto:1,min:10000,v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.35,lt:1,html:`
-    <p class="k r" style="--i:0">At this pace</p>
-    <div class="mega l r" style="--i:1" data-count="${ny}" data-suf=" years">0</div>
-    <h2 class="h r" style="--i:2">of the next ${LIFE} go to your phone.</h2>
-    <div class="life r" style="--i:3"><div class="lr">${rows}</div><div class="lg">${cells}</div></div>
-    <p class="src r" style="--i:4">${fmt(st.h)} is ${pct}% of a 16-hour waking day. One square is one year, counting only the hours you're awake.</p>`});}
+  {/* your day in 8 seconds: a clock races through one waking day, the phone lights up for each session */
+  const T0=1300,TD=8000,DAY=960,tot=Math.min(DAY-30,st.h*60);
+  let n=Math.max(2,Math.min(12,Math.round(st.h*2),Math.floor(tot/40)));while(n>3&&DAY-tot<(n+1)*30)n--;
+  const lw=Array.from({length:n},()=>.75+d.rnd()*.5),gw=Array.from({length:n+1},()=>.4+d.rnd()),lsum=lw.reduce((a,b)=>a+b,0),gsum=gw.reduce((a,b)=>a+b,0),free=DAY-tot,minG=Math.min(30,free/(n+1));
+  const SES=[];{let m=0;for(let i=0;i<n;i++){m+=minG+(free-minG*(n+1))*gw[i]/gsum;const len=tot*lw[i]/lsum;SES.push([m,m+len]);m+=len}}
+  const SC=['#ff3d8b','#2b4bff','#c8f03c','#ff6a2b','#b7a4ff','#ffd84a'];
+  const hm=m=>{const x=Math.round(420+m),H=Math.floor(x/60)%24,M=x%60;return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')};
+  const segs=SES.map((q,i)=>`<i style="left:${(q[0]/DAY*100).toFixed(2)}%;--c:${SC[i%SC.length]}"></i>`).join('');
+  const pct=Math.round(st.h/16*100);
+  S.push({v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.35,lt:1,dur:T0+TD+7500,skip:T0+TD+600,
+    enter(el){el.classList.remove('done');el.dataset.k='-1';el.querySelectorAll('.dl i').forEach(e=>e.style.width='0')},
+    anim(el,t){
+      const p=Math.max(0,Math.min(1,(t-T0)/TD)),m=p*DAY,segEls=el.querySelectorAll('.dl i');
+      let k=-1,lit=0;SES.forEach((q,i)=>{const w=Math.max(0,Math.min(m,q[1])-q[0]);lit+=w;segEls[i].style.width=(w/DAY*100).toFixed(2)+'%';if(m>=q[0]&&m<q[1]&&p<1)k=i});
+      el.querySelector('.dclock').textContent=hm(m);el.querySelector('.dlit').textContent=fmt(lit/60);
+      if(String(k)!==el.dataset.k){el.dataset.k=k;const ph=el.querySelector('.dphn');ph.classList.toggle('on',k>=0);if(k>=0){ph.style.setProperty('--c',SC[k%SC.length]);auTick(k)}}
+      el.classList.toggle('done',t>T0+TD+300)},html:`
+    <div class="dday">
+      <div class="ddt">
+        <p class="k">Your day in 8 seconds</p>
+        <div class="dclock">07:00</div>
+        <p class="dlab">Screen on: <b class="dlit">0 min</b></p>
+        <div class="dl"><b>07:00</b>${segs}<b>23:00</b></div>
+        <div class="dfin"><h2 class="h">${fmt(st.h)} of your 16 waking hours. Every day.</h2>
+          <p class="p">That's ${pct}% of your waking life, and ${nf(d.year)} hours this year.</p></div>
+      </div>
+      <div class="dphn"><div class="phn"><b class="nt"></b><div class="scr"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    </div>`});}
   {const ects=Math.min(180,Math.round(d.year/25)),sem=(ects/30);
   const cells=Array.from({length:180},(_,i)=>`<i class="${i<ects?'on':''}" style="--k:${(i*14).toFixed(0)}ms"></i>`).join('');
   S.push({auto:1,min:9000,v:'AB',bg:'#0b0b0d',ink:'#c8f03c',ta:.22,html:`
