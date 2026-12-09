@@ -573,7 +573,7 @@ function build(d){
   const segs=SES.map((q,i)=>`<i style="left:${(q[0]/DAY*100).toFixed(2)}%;--c:${SC[i%SC.length]}"></i>`).join('');
   const pct=Math.round(st.h/18*100);
   S.push({v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.35,lt:1,dur:T0+TD+7500,skip:T0+TD+600,
-    enter(el){el.classList.remove('done');el.dataset.k='-1';el.querySelector('.dphn').style.height=el.querySelector('.ddt').offsetHeight+'px';el.querySelectorAll('.dl i').forEach(e=>e.style.width='0')},
+    enter(el){el.classList.remove('done');el.dataset.k='-1';const fitP=()=>{el.querySelector('.dphn').style.height=el.querySelector('.ddt').offsetHeight+'px'};fitP();if(!el._ro&&window.ResizeObserver){el._ro=new ResizeObserver(fitP);el._ro.observe(el.querySelector('.ddt'))}el.querySelectorAll('.dl i').forEach(e=>e.style.width='0')},
     anim(el,t){
       const p=Math.max(0,Math.min(1,(t-T0)/TD)),m=p*DAY,segEls=el.querySelectorAll('.dl i');
       let k=-1,lit=0;SES.forEach((q,i)=>{const w=Math.max(0,Math.min(m,q[1])-q[0]);lit+=w;segEls[i].style.width=(w/DAY*100).toFixed(2)+'%';if(m>=q[0]&&m<q[1]&&p<1)k=i});
@@ -587,7 +587,7 @@ function build(d){
         <p class="dlab">Screen on: <b class="dlit">0 min</b></p>
         <div class="dl"><b>07:00</b>${segs}<b>01:00</b></div>
         <div class="dfin"><h2 class="h">${fmt(st.h)} of your 18 waking hours.</h2>
-          <p class="src">Spread like the average student's day. Scientific Reports, 2026.</p></div>
+          <p class="src">Chen, M. et al. (2026). 24-h smartphone usage patterns in university students using high-granularity tracking. <i>Scientific Reports</i>, 16, 24404.</p></div>
       </div>
       <div class="dphn"><div class="phn"><b class="nt"></b><div class="scr"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
     </div>`});}
