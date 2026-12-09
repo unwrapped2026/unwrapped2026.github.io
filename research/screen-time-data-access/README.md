@@ -69,5 +69,12 @@ For the OCR test:
 
 ## Notes
 
+- **The report's notes on this site describe commit `2d894b7` (8 Dec 2026).** Status on `main` at `822ecbd` (9 Dec, 15:41):
+  - *Fixed:* the screen-time input now accepts up to 16 h, matching the database. The fix came in `099fd3c`, which added exact hour and minute boxes.
+  - *Still open:*
+    - The `entries` read policy is `using (true)` and anon may select `books` and `feel`, so anyone with the public key can read waiting visitors' answers.
+    - The iPhone help shows only the iOS 26 path ("See All App & Website Activity").
+    - There is no 14+ age check.
+    - The privacy text is incomplete.
 - This folder lives on the branch `research/screen-time`, not on `main`. GitHub Pages builds the live site from `main`, so merging this branch would publish these Markdown files at unwrapped2026.github.io.
 - Generative AI was used: the research, writing and fact-checking were done with Claude Code (Anthropic) at Aaron's request. List it in the course's "Overview of Generative AI Tools Used".
