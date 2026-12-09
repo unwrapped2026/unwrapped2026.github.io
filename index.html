@@ -560,10 +560,15 @@ function build(d){
     <h2 class="h r" style="--i:3">a day on your phone.</h2>
     <p class="p r" style="--i:4">That's ${nf(d.year)} hours this year, and about ${Math.round(d.pick)} pick-ups a day. Let's see where all that time went.</p>`});
   {/* your day in 8 seconds: a clock races through one waking day, the phone lights up for each session */
-  const T0=1300,TD=8000,DAY=960,tot=Math.min(DAY-30,st.h*60);
-  let n=Math.max(2,Math.min(12,Math.round(st.h*2),Math.floor(tot/40)));while(n>3&&DAY-tot<(n+1)*30)n--;
-  const lw=Array.from({length:n},()=>.75+d.rnd()*.5),gw=Array.from({length:n+1},()=>.4+d.rnd()),lsum=lw.reduce((a,b)=>a+b,0),gsum=gw.reduce((a,b)=>a+b,0),free=DAY-tot,minG=Math.min(30,free/(n+1));
-  const SES=[];{let m=0;for(let i=0;i<n;i++){m+=minG+(free-minG*(n+1))*gw[i]/gsum;const len=tot*lw[i]/lsum;SES.push([m,m+len]);m+=len}}
+  /* sessions follow the average student's day, 07:00 to 01:00: minutes of screen per hour, read off Fig. 3a of
+     Scientific Reports 16:24404 (2026), 100 NUS undergraduates tracked for about a week */
+  const T0=1300,TD=8000,DAY=1080,CURVE=[5,10,12,13,15,15,15,14,14,14,15,15,15,16,16,17,17,16],MG=32,tot=Math.min(DAY-60,st.h*60);
+  let n=Math.max(2,Math.min(12,Math.round(st.h*2),Math.floor(tot/40)));while(n>2&&DAY-tot<(n+1)*MG)n--;
+  const csum=CURVE.reduce((a,b)=>a+b,0),q=u=>{let a=u*csum;for(let h=0;h<CURVE.length;h++){if(a<=CURVE[h])return (h+a/CURVE[h])*60;a-=CURVE[h]}return DAY};
+  const lw=Array.from({length:n},()=>.75+d.rnd()*.5),lsum=lw.reduce((a,b)=>a+b,0);
+  const SES=[];{let prev=-MG;for(let i=0;i<n;i++){const len=tot*lw[i]/lsum,c=q(Math.min(.98,Math.max(.02,(i+.25+d.rnd()*.5)/n)));const a=Math.max(c-len/2,prev+MG);SES.push([a,a+len]);prev=a+len}
+    let lim=DAY;for(let i=n-1;i>=0;i--){const over=SES[i][1]-lim;if(over>0){SES[i][0]-=over;SES[i][1]-=over}lim=SES[i][0]-MG}
+    if(SES[0][0]<0){const sh=-SES[0][0];SES.forEach(x=>{x[0]+=sh;x[1]+=sh})}}
   const SC=['#ff3d8b','#2b4bff','#c8f03c','#ff6a2b','#b7a4ff','#ffd84a'];
   const hm=m=>{const x=Math.round(420+m),H=Math.floor(x/60)%24,M=x%60;return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')};
   const segs=SES.map((q,i)=>`<i style="left:${(q[0]/DAY*100).toFixed(2)}%;--c:${SC[i%SC.length]}"></i>`).join('');
@@ -581,9 +586,10 @@ function build(d){
         <p class="k">Your day in 8 seconds</p>
         <div class="dclock">07:00</div>
         <p class="dlab">Screen on: <b class="dlit">0 min</b></p>
-        <div class="dl"><b>07:00</b>${segs}<b>23:00</b></div>
+        <div class="dl"><b>07:00</b>${segs}<b>01:00</b></div>
         <div class="dfin"><h2 class="h">${fmt(st.h)} of your 16 waking hours. Every day.</h2>
-          <p class="p">That's ${pct}% of your waking life, and ${nf(d.year)} hours this year.</p></div>
+          <p class="p">That's ${pct}% of your waking life, and ${nf(d.year)} hours this year.</p>
+          <p class="src">Your sessions follow the average student's day: a quarter of every hour from noon to midnight, peaking 22:00 to 00:00. 100 students tracked for a week, Scientific Reports 2026.</p></div>
       </div>
       <div class="dphn"><div class="phn"><b class="nt"></b><div class="scr"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
     </div>`});}
