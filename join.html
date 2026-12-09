@@ -157,7 +157,7 @@ const $=s=>document.querySelector(s);
 const CFG=window.UNWRAP_CONFIG||{};
 const sb=(path,opt={})=>fetch(CFG.url+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({apikey:CFG.key,'Content-Type':'application/json'},opt.headers||{})}))
   .then(async r=>{const t=await r.text();if(!r.ok)throw new Error(r.status+' '+t);return t?JSON.parse(t):null});
-const APPS=['Instagram','TikTok','YouTube','Snapchat','X','Reddit','Other'];
+const APPS=['Instagram','TikTok','YouTube','WhatsApp','Snapchat','Reddit','Streaming','Gaming','Other'];
 const st={h:4,app:'',books:0,feel:null};
 
 /* hours */

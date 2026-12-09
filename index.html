@@ -96,7 +96,7 @@ canvas#topo{transition:opacity .3s}
 .slide.on .track b{width:var(--w)}
 .row.good{color:var(--lime)}
 .slot{overflow:hidden;margin:4px -6px 0;padding:0 6px 14px;flex:1;min-height:0}
-.rcpt{background:#f6f3ec;color:#141414;font:500 calc(16px*var(--fs,1)*var(--ds,1))/1.45 "IBM Plex Mono",ui-monospace,monospace;padding:18px 16px 14px;transform:translateY(-104%);box-shadow:0 14px 30px #0004;-webkit-mask:radial-gradient(circle 6px at 8px 100%,#0000 98%,#000) -8px 0/16px 100% repeat-x;mask:radial-gradient(circle 6px at 8px 100%,#0000 98%,#000) -8px 0/16px 100% repeat-x;padding-bottom:22px}
+.rcpt{background:#f6f3ec;color:#141414;font:500 calc(17px*var(--fs,1)*var(--ds,1))/1.4 "IBM Plex Mono",ui-monospace,monospace;padding:18px 16px 14px;transform:translateY(-104%);box-shadow:0 14px 30px #0004;-webkit-mask:radial-gradient(circle 6px at 8px 100%,#0000 98%,#000) -8px 0/16px 100% repeat-x;mask:radial-gradient(circle 6px at 8px 100%,#0000 98%,#000) -8px 0/16px 100% repeat-x;padding-bottom:22px}
 .slide.on .rcpt{animation:print 2.2s steps(22) .3s forwards}
 @keyframes print{to{transform:none}}
 .rcpt h3{font-size:calc(21px*var(--fs,1)*var(--ds,1));text-align:center;margin:0;letter-spacing:.04em}
@@ -296,6 +296,22 @@ canvas#topo{transition:opacity .3s}
 @keyframes fillc{0%{background:#26262b;transform:scale(1)}50%{transform:scale(1.25)}100%{background:var(--lime);transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.slide.on .ects i.on{animation:none;background:var(--lime)}}
 @keyframes pop{from{transform:scale(0);opacity:0}}
+/* ---------- the phone fills up ---------- */
+.eat{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6vw;align-items:center;width:100%;max-width:none!important}
+.eatt{max-width:720px}
+.eatp{position:relative;height:min(74vh,720px);padding-right:clamp(150px,13vw,230px)}
+.phn{position:relative;height:100%;aspect-ratio:9/19;border:clamp(7px,.6vw,11px) solid #0b0b0d;border-radius:clamp(34px,3.2vw,56px);overflow:hidden;background:#ffffff2e;box-shadow:0 20px 40px #0003}
+.phn .nt{position:absolute;top:10px;left:50%;width:32%;height:clamp(14px,1.4vw,22px);transform:translateX(-50%);border-radius:20px;background:#0b0b0d;z-index:3}
+.phn .lq,.phn .la{position:absolute;left:0;right:0;bottom:0;height:0;transition:height 3.4s cubic-bezier(.3,0,.2,1) 1.4s}
+.phn .lq{background:#0b0b0d}
+.phn .la{background:repeating-linear-gradient(0deg,#c8f03c 0 10px,#b6dd2c 10px 12px);transition-delay:2.2s}
+.slide.on .phn .lq{height:var(--p)}.slide.on .phn .la{height:var(--a)}
+.tk{position:absolute;left:calc(100% - clamp(150px,13vw,230px) + 14px);white-space:nowrap;font-weight:800;font-size:clamp(15px,1.25vw,20px);padding-left:22px;opacity:0;transition:opacity .6s 4.6s}
+.tk:before{content:"";position:absolute;left:0;top:50%;width:16px;border-top:2px solid currentColor}
+.tk.tp{bottom:calc(var(--p) - .7em)}.tk.ta{bottom:calc(var(--a) - .7em);transition-delay:5.2s}.tk.t0{top:-.4em;opacity:.55;transition:none}
+.slide.on .tk.tp,.slide.on .tk.ta{opacity:1}
+@media(max-width:900px){.eat{grid-template-columns:minmax(0,1fr)}.eatp{height:42vh;justify-self:center}}
+@media(prefers-reduced-motion:reduce){.phn .lq,.phn .la,.tk{transition:none}}
 /* ---------- weeks of the year ---------- */
 .wk{display:grid;grid-template-columns:repeat(26,1fr);gap:clamp(3px,.4vw,7px);width:min(100%,900px);margin:26px auto 14px}
 .wk i{aspect-ratio:1;border-radius:3px;background:#0b0b0d24}
@@ -310,13 +326,13 @@ canvas#topo{transition:opacity .3s}
 /* ---------- books vs reels ---------- */
 .zcap{opacity:0;transition:opacity .8s 1.4s}
 .books.zo .zcap{opacity:1}
-.books.zo .tower b,.books.zo .stack{transform:scaleY(var(--zs,1));transform-origin:50% 100%;transition:height 0s,transform 1.8s cubic-bezier(.6,0,.2,1)}
+.books.zo .tower b,.books.zo .stack{transform:scale(var(--zs,1));transform-origin:50% 100%;transition:height 0s,transform 2.2s cubic-bezier(.6,0,.2,1)}
 .bvr{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:end;width:100%;max-width:none!important}
 .bvt{align-self:center}
 .cols{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:end}
 .col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-height:0}
 .stack{display:flex;flex-direction:column-reverse;align-items:center;width:min(100%,220px)}
-.stack i{display:block;height:clamp(12px,2.2vh,26px);width:var(--w);background:var(--c);border-radius:3px;margin-top:3px}
+.stack i{display:block;height:clamp(8px,1.1vh,14px);width:var(--w);background:var(--c);border-radius:3px;margin-top:3px}
 .slide.on .stack i{animation:drop .5s var(--ease) both;animation-delay:calc(var(--k) + 1s)}
 @keyframes drop{from{transform:translateY(-60vh);opacity:0}}
 .stack .none{font-size:15px;color:#8d8981;padding:8px 0}
@@ -432,6 +448,9 @@ const APPS={
   Snapchat:{sh:.45,len:12,noun:'snaps and stories',w:[12,22,12,22,3,15,14],opens:52},
   X:{sh:.5,len:30,noun:'posts',w:[17,12,8,9,32,12,10],opens:41},
   Reddit:{sh:.5,len:35,noun:'posts',w:[14,18,5,3,24,22,14],opens:29},
+  WhatsApp:{sh:.42,len:8,noun:'messages',verb:'read',w:[6,14,10,10,18,20,22],opens:64},
+  Streaming:{sh:.6,len:2640,noun:'episodes',verb:'watched',w:[10,26,12,14,16,10,12],opens:6},
+  Gaming:{sh:.6,len:900,noun:'matches',verb:'played',w:[12,18,22,10,10,16,12],opens:12},
   Other:{sh:.6,len:28,noun:'posts and videos',w:[16,22,14,10,10,16,12],opens:58}
 };
 const CCOL=['var(--tan)','var(--lil)','var(--pink)','#5ec8ff','#ff5a4e','#9a958c','var(--lime)'];
@@ -442,6 +461,9 @@ const CATN={
   Snapchat:['Ads between stories','Snaps just to keep the streak','Stories of people you barely know','Checking the Snap Map','Drama in group chats','Spotlight videos','Snaps from friends that made your day'],
   X:['Promoted posts','Doomscrolling the news','Hot takes you didn\'t ask for','Following drama from afar','Arguments in the replies','Refreshing for updates','Threads that taught you something'],
   Reddit:['Promoted posts','Threads that went nowhere','Reposts you\'d seen before','Reading strangers\' problems','Arguments in the comments','Refreshing the front page','Answers that actually helped'],
+  WhatsApp:['Group chats you muted, read anyway','Voice notes at 2× speed','Good-morning stickers','Forwarded chain messages','Typing, deleting, typing again','Checking who was online','Messages that really mattered'],
+  Streaming:['Ads and trailers you didn\'t skip','Autoplay into the next episode','Shows you finished but didn\'t like','Scrolling the menu, choosing nothing','The same comfort show, again','Phone in hand while streaming','Shows you actually loved'],
+  Gaming:['Ads and in-game offers','Loading screens and queues','"One more match" matches','Daily log-ins for rewards','Tilted after a loss','Grinding for one item','Games you really enjoyed with friends'],
   Other:['Ads everywhere','Notifications that could have waited','Feeds you scrolled on autopilot','Group chats on mute, read anyway','News that made you anxious','Checking for nothing in particular','Calls, maps and messages that mattered']
 };
 const GOOD={
@@ -451,6 +473,9 @@ const GOOD={
   Snapchat:['hours with friends that made your day.','The voice note from a friend abroad. The snap that made you laugh out loud. Staying close to someone far away.'],
   X:['hours that taught you something.','The news you really needed to know. The thread that changed your mind. The joke the whole internet shared for a day.'],
   Reddit:['hours of answers that actually helped.','The thread that solved your exact problem. The advice you really took. The tiny community that got you.'],
+  WhatsApp:['hours of messages that really mattered.','The voice note from home. The plan that turned into a real evening. The "I\'m here if you need me" at exactly the right moment.'],
+  Streaming:['hours of stories you really loved.','The series you binged with your flatmates. The documentary that changed your mind. The film you still quote.'],
+  Gaming:['hours of games that were worth it.','The win you celebrated with friends. The puzzle you finally cracked. The late-night co-op that became a tradition.'],
   Other:['hours that really helped.','The call home on a bad day. The map that got you to the right station. The message that started something good.']
 };
 const st={name:'Lena',h:4.25,app:'Instagram',v:'B',books:NaN,feel:null};
@@ -463,7 +488,7 @@ const FEELS={
 
 /* ---------- setup ---------- */
 const appsEl=$('#apps');
-appsEl.innerHTML=Object.keys(APPS).map(a=>`<button type="button" class="chip" data-a="${a}" aria-pressed="${a===st.app}">${a}</button>`).join('');
+appsEl.innerHTML=Object.keys(APPS).filter(a=>a!=='X').map(a=>`<button type="button" class="chip" data-a="${a}" aria-pressed="${a===st.app}">${a}</button>`).join('');
 appsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.app=b.dataset.a;appsEl.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
 /* version A (time only) is reachable only through the link ending #version-a */
 const readVer=()=>{st.v=location.hash==='#version-a'?'A':'B'};readVer();addEventListener('hashchange',readVer);
@@ -494,7 +519,7 @@ function calc(){
 
 /* ---------- slides ---------- */
 function build(d){
-  const GEN=st.app==='Other',N=esc(st.name||'you'),A=GEN?'your phone':esc(st.app),AC=GEN?'Your phone':A,P=d.P;
+  const GEN=st.app==='Other',CAT=st.app==='Gaming'||st.app==='Streaming',N=esc(st.name||'you'),A=GEN?'your phone':CAT?st.app.toLowerCase():esc(st.app),AC=GEN?'Your phone':esc(st.app),P=d.P;
   const S=[];
   S.push({auto:1,min:7500,v:'AB',bg:'#0b0b0d',ink:'#b7a4ff',glow:1,scene:{hor:.68,amp:.22,sun:'#b7a4ff'},html:`
     <p class="k r" style="--i:0">Hey ${N}</p>
@@ -502,15 +527,18 @@ function build(d){
     <div class="mega l r" style="--i:2" data-count="${Math.round(d.pick)}">0</div>
     <h2 class="h r" style="--i:3">times.</h2>
     <p class="p r" style="--i:4">That's about once every ${Math.max(1,Math.round(16*60/d.pick))} minutes you were awake. Let's see where all that time went.</p>`});
-  {const pct=d.year/(365*16)*100,wks=pct/100*52,awks=wks*d.top/d.year,nw=Math.round(wks),na=Math.min(nw,Math.round(awks));
-  const cells=Array.from({length:52},(_,i)=>`<i class="${i<na?'ap':i<nw?'ph':''}" style="--k:${i*45}ms"></i>`).join('');
-  S.push({auto:1,min:10000,ctr:1,v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.35,lt:1,html:`
-    <p class="k r" style="--i:0">Your year on the phone</p>
-    <div class="mega r" style="--i:1" data-count="${Math.round(pct)}" data-suf="%">0</div>
-    <h2 class="h r" style="--i:2">of all the hours you were awake.</h2>
-    <div class="wk r" style="--i:3">${cells}</div>
-    <div class="wkl r" style="--i:4"><span><i class="ph"></i>${nw} weeks on your phone</span><span><i class="ap"></i>${na} of them on ${GEN?'feeds and apps':A}</span></div>
-    <p class="p r" style="--i:5">One square is one week of your year. ${nf(d.year)} hours in total, and you opened ${GEN?'your apps':A} ${d.opens} times a day.</p>`});}
+  {const pct=d.year/(365*16)*100,apct=pct*d.top/d.year,wks=Math.round(d.year/16/7);
+  S.push({auto:1,min:11000,v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.35,lt:1,html:`
+    <div class="eat" style="--p:${Math.min(100,pct).toFixed(1)}%;--a:${Math.min(100,apct).toFixed(1)}%">
+      <div class="eatt">
+        <p class="k r" style="--i:0">Your year on the phone</p>
+        <div class="mega l r" style="--i:1" data-count="${Math.round(pct)}" data-suf="%">0</div>
+        <h2 class="h r" style="--i:2">of every hour you were awake went into this screen.</h2>
+        <p class="p r" style="--i:3">${nf(d.year)} hours. That's ${wks} full weeks, from waking up to going to bed. ${GEN?'Feeds and apps':AC} alone took ${Math.round(apct)}%.</p>
+      </div>
+      <div class="eatp r" style="--i:1"><div class="phn"><i class="lq"></i><i class="la"></i><b class="nt"></b></div>
+        <span class="tk tp">${Math.round(pct)}% · all of it</span><span class="tk ta">${Math.round(apct)}% · ${GEN?'feeds and apps':A}</span><span class="tk t0">100% · awake</span></div>
+    </div>`});}
   {const ects=Math.min(180,Math.round(d.year/25)),sem=(ects/30);
   const cells=Array.from({length:180},(_,i)=>`<i class="${i<ects?'on':''}" style="--k:${(i*14).toFixed(0)}ms"></i>`).join('');
   S.push({auto:1,min:9000,v:'AB',bg:'#0b0b0d',ink:'#c8f03c',ta:.22,html:`
@@ -519,17 +547,17 @@ function build(d){
     <div class="ects r" style="--i:2">${cells}</div>
     <p class="src r" style="--i:3">Each square is one ECTS, about 25 hours of work. Each row is a semester, all six rows a bachelor's degree.</p>`});}
   {const fmt=h=>{const t=Math.round(h*60),H=Math.floor(t/60),M=t%60;return H?(M?`${H} h ${M} min`:`${H} h`):`${M} min`};
-  const SLEEP=6.5,FRIENDS=35/60,mx=Math.max(st.h,SLEEP),ht=h=>.08+1.0*h/mx;
-  const pkM=[[.313,.45,ht(st.h),.0025],[.5,.45,ht(SLEEP),.0025],[.687,.45,ht(FRIENDS),.0025]],pkD=[[.587,.45,ht(st.h),.0025],[.675,.45,ht(SLEEP),.0025],[.762,.45,ht(FRIENDS),.0025]];
-  const head=st.h>=SLEEP?'Your screen time is taller than your sleep.':st.h>=SLEEP*.6?'Your screen time is catching up with your sleep.':'Your screen time dwarfs your time with friends.';
+  const SLEEP=6.5,STUDY=60*25/365,mx=Math.max(st.h,SLEEP),ht=h=>.08+1.0*h/mx;
+  const pkM=[[.313,.45,ht(st.h),.0025],[.5,.45,ht(STUDY),.0025],[.687,.45,ht(SLEEP),.0025]],pkD=[[.587,.45,ht(st.h),.0025],[.675,.45,ht(STUDY),.0025],[.762,.45,ht(SLEEP),.0025]];
+  const head=st.h>=SLEEP?'Your screen time is taller than your sleep.':st.h>=STUDY?'Your screen time is taller than a full-time degree.':st.h>=STUDY*.6?'Your screen time is nearly a full-time degree.':'Your screens, your studies and your sleep.';
   S.push({auto:1,min:10000,dark:1,v:'AB',bg:'#0b0b0d',ink:'#ff6a2b',scene:{hor:.5,amp:.42,sun:'#ff6a2b',map:1,sx:.8,peaks:pkM,peaksD:pkD},html:`
     <p class="k r" style="--i:0">Your day, as mountains</p>
     <h2 class="h r" style="--i:1">${head}</h2>
-    <p class="p r" style="--i:2">The taller the mountain, the more hours a day. You: ${fmt(st.h)} on screens. A typical student: ${fmt(SLEEP)} of sleep and ${fmt(FRIENDS)} with friends.</p>
-    <p class="src r" style="--i:3">Sleep: first-year students average 6.5 hours a night (Carnegie Mellon, 2023). Friends: 15 to 24 year olds spend about 35 minutes a day with others (American Time Use Survey).</p>
+    <p class="p r" style="--i:2">The taller the mountain, the more hours a day. You spend ${fmt(st.h)} on screens. A full-time degree takes about ${fmt(STUDY)} a day, and students sleep about ${fmt(SLEEP)}.</p>
+    <p class="src r" style="--i:3">Study: 60 ECTS a year at 25 hours each, spread over 365 days. Sleep: first-year students average 6.5 hours a night (Carnegie Mellon, 2023).</p>
     <div class="pk" data-pk="0" style="color:var(--pink)"><span class="r" style="--i:3">Your screens<br>${fmt(st.h)}</span></div>
-    <div class="pk" data-pk="1" style="color:var(--lil)"><span class="r" style="--i:4">Sleep<br>${fmt(SLEEP)}</span></div>
-    <div class="pk" data-pk="2" style="color:var(--lime)"><span class="r" style="--i:5">Friends<br>${fmt(FRIENDS)}</span></div>`});}
+    <div class="pk" data-pk="1" style="color:var(--lime)"><span class="r" style="--i:4">Studying<br>${fmt(STUDY)}</span></div>
+    <div class="pk" data-pk="2" style="color:var(--lil)"><span class="r" style="--i:5">Sleep<br>${fmt(SLEEP)}</span></div>`});}
   const CONF=[['✦','#ff3d8b',12,18,44],['♥','#ff7a2b',70,10,36],['★','#ffd84a',40,55,52],['✦','#2b4bff',82,62,28],['♥','#ff3d8b',22,78,30],['✸','#ff7a2b',60,35,24],['★','#b7a4ff',8,50,26]].map((c,i)=>`<i style="left:${c[2]}%;top:${c[3]}%;color:${c[1]};font-size:${c[4]}px;--d:${i*.7}">${c[0]}</i>`).join('');
   const pair=(o)=>S.push({ctr:1,v:'B',pair:1,auto:1,bg:'#fff0f5',ink:'#ff3d8b',ta:.28,lt:1,real:{bg:'#0b0b0d',ink:'#ff3d8b',ta:.22,dark:1},html:`
     <div class="lay pr"><p class="k r" style="--i:0">${o.pk}</p><h2 class="h r" style="--i:1">${o.ph}</h2><div class="mega l r" style="--i:2" data-count="${o.pn}">0</div><h2 class="h r" style="--i:3">${o.pe}</h2><div class="sticker r" style="--i:4">${o.st}</div><div class="conf r" style="--i:5">${CONF}</div>${o.ps?`<p class="src r" style="--i:5;opacity:.75">${o.ps}</p>`:''}</div>
@@ -600,6 +628,23 @@ function build(d){
       {pk:'Your generous year',ph:'You gave',pn:Math.round(items*.03),pe:'upvotes! ⬆️',st:'Empower others',
        rh:'You posted',rn:d.posted,re:'times yourself.',rp:'Belonging, mostly as a lurker.'}]
   };
+  PAIRS.WhatsApp=[
+      {pk:'Your 2026 on WhatsApp',ph:'You stayed in touch with',pn:Math.round(items),pe:'messages! 💬',st:'Always there',ps:'WhatsApp promises messaging that is "Simple. Reliable. Private."',
+       rh:'Messages you actually answered:',rn:Math.round(items*.18),re:'',rp:'The rest you read, left on "seen", and meant to answer later.'},
+      {pk:'Your group chats',ph:'You were part of',pn:12+d.back,pe:'group chats! 👯',st:'Always included',
+       rh:'Group chats you muted:',rn:9+Math.floor(d.back/2),re:'',rp:'You still opened every single one. Just more quietly.'}];
+  PAIRS.Streaming=[
+      {pk:'Your 2026 in streaming',ph:'You watched',pn:Math.round(items),pe:'episodes! 🍿',st:'Binge mode',ps:'Netflix: "We want to entertain the world."',
+       rh:'Episodes that started on their own:',rn:Math.round(items*.55),re:'',rp:'"Next episode in 5 seconds." You never pressed stop in time.'},
+      {pk:'Your cozy nights',ph:'You had',pn:nights,pe:'cozy nights in! 🛋️',st:'Me time',
+       rh:'Nights you were still watching after midnight:',rn:nights,re:'',rp:`On about ${worse} of them, you were tired the next day.`,
+       rs:'Netflix\'s CEO at the time, Reed Hastings, in 2017: "We\'re competing with sleep."'}];
+  PAIRS.Gaming=[
+      {pk:'Your 2026 in games',ph:'You played',pn:Math.round(items),pe:'matches! 🎮',st:'Level up',ps:'Games promise fun, progress and a team.',
+       rh:'Matches that started with "one more":',rn:Math.round(items*.4),re:'',rp:'It was rarely the last one.'},
+      {pk:'Your daily rewards',ph:'You collected',pn:d.jf,pe:'daily rewards! 🎁',st:'Never miss a day',
+       rh:'Days you logged in just to keep the streak:',rn:Math.round(d.jf*.7),re:'',rp:'The game decided when you played. Not you.',
+       rs:'Since 2019 the World Health Organization lists "gaming disorder" as a condition, for when gaming takes over daily life.'}];
   PAIRS.Other=[
       {pk:'Your 2026, always connected',ph:'You stayed in touch',pn:yearOpens,pe:'times! 📱',st:'Never miss a thing',ps:'Your phone is meant to keep you close to what matters.',
        rh:'Times you picked it up with no reason at all:',rn:Math.round(yearOpens*.6),re:'',rp:'No message, no call. Just a quick check, out of habit.'},
@@ -607,21 +652,21 @@ function build(d){
        rh:'Notifications that actually mattered:',rn:Math.round(d.pick*365*1.4*.08),re:'',rp:'Each of the others still pulled you away from whatever you were doing.'},
       {pk:'Your late nights',ph:'You wound down with your phone',pn:nights,pe:'nights! 🌙',st:'Me time',
        rh:'You were still on it after midnight on',rn:nights,re:'nights.',rp:`On about ${worse} of them, you slept worse for it.`}];
-  const BEST={Instagram:[0,3],TikTok:[0,1],YouTube:[1,2],Snapchat:[0,2],X:[0,1],Reddit:[0,2],Other:[0,1]};
+  const BEST={Instagram:[0,3],TikTok:[0,1],YouTube:[1,2],Snapchat:[0,2],X:[0,1],Reddit:[0,2],WhatsApp:[0,1],Streaming:[0,1],Gaming:[0,1],Other:[0,1]};
   BEST[st.app].forEach(k=>pair(PAIRS[st.app][k]));
   S.push({ctr:1,dark:1,v:'B',bg:'#0b0b0d',ink:'#2a2a30',ta:.2,dur:13000,reel:1,
     enter(el){const c=el.querySelector('.rw');c.width=el.clientWidth*dpr;c.height=el.clientHeight*dpr;el.querySelector('#rwp').style.opacity=0},
     anim(el,t){reelDraw(el,t,d.items,P.noun)},html:`
     <canvas class="rw"></canvas><div class="rwshade"></div>
-    <div class="rwt"><p class="k">On ${A}, this year</p><div class="mega l" id="rwn">1</div><h2 class="h" id="rwl">reel.</h2><p class="p" id="rwp">One after another. Say you remember 20 of them: that's ${(20/d.items*100).toPrecision(2)}% of what you watched.</p></div>`});
+    <div class="rwt"><p class="k">On ${A}, this year</p><div class="mega l" id="rwn">1</div><h2 class="h" id="rwl">reel.</h2><p class="p" id="rwp">One after another. Say you remember 20 of them: that's ${(20/d.items*100).toPrecision(2)}% of what you ${P.verb||'watched'}.</p></div>`});
   {const bk=st.books,known=Number.isFinite(bk),nb=known?bk:0,bookH=nb*8,perBook=Math.round(8*3600/(d.top*3600/d.items));
   const spines=Array.from({length:Math.min(nb,40)},(_,i)=>`<i style="--w:${78+((i*37)%22)}%;--c:${['#c8f03c','#ff3d8b','#2b4bff','#ff6a2b','#b7a4ff','#f4f1ea'][i%6]};--k:${i*60}ms"></i>`).join('');
   const ratio=d.top/Math.max(8,bookH);
-  const line=!known?`Most students read 4 to 8 books a year for fun. In the time one book takes, you watched about ${nf(perBook)} ${P.noun}.`
-    :nb===0?`Not a reading year. In the time one book takes, you watched about ${nf(perBook)} ${P.noun}.`
+  const line=!known?`Most students read 4 to 8 books a year for fun. In the time one book takes, you ${P.verb||'watched'} about ${nf(perBook)} ${P.noun}.`
+    :nb===0?`Not a reading year. In the time one book takes, you ${P.verb||'watched'} about ${nf(perBook)} ${P.noun}.`
     :`For every hour with a book, you spent ${ratio>=10?Math.round(ratio):ratio.toFixed(1)} hours on ${A}.`;
   S.push({auto:1,min:16000,dark:1,v:'B',bg:'#0b0b0d',ink:'#2a2a30',ta:.2,books:1,
-    enter(el){el.classList.remove('zo');const t=el.querySelector('.tower b');const hh=el.querySelector('.stack').offsetHeight||40,th=Math.min(el.clientHeight*12,Math.max(hh,12)*ratio);t.style.setProperty('--h',th+'px');
+    enter(el){el.classList.remove('zo');const t=el.querySelector('.tower b');const hh=el.querySelector('.stack').offsetHeight||40,th=Math.min(el.clientHeight*6,Math.max(hh,12)*ratio);t.style.setProperty('--h',th+'px');
       const room=el.querySelector('.tower').clientHeight-8;el.style.setProperty('--zs',Math.min(1,room/th).toFixed(4))},
     anim(el,t){if(t>9600&&!el.classList.contains('zo'))el.classList.add('zo')},html:`
     <div class="bvr">
@@ -630,18 +675,18 @@ function build(d){
         <p class="p zcap">Zoomed all the way out: ${nf(bookH)} hours with books, ${nf(d.top)} hours on ${A}.</p></div>
       <div class="cols">
         <div class="col"><div class="stack">${spines||'<span class="none">no books yet</span>'}</div><p class="cl"><b>Books</b><span>${nf(bookH)} h</span></p></div>
-        <div class="col"><div class="tower"><b></b></div><p class="cl"><b>${GEN?'Phone':A}</b><span>${nf(d.top)} h</span></p></div>
+        <div class="col"><div class="tower"><b></b></div><p class="cl"><b>${GEN?'Phone':AC}</b><span>${nf(d.top)} h</span></p></div>
       </div>
     </div>`});}
   S.push({ctr:1,dark:1,v:'B',bg:'#ff6a2b',ink:'#0b0b0d',ta:.3,lt:1,dur:13500,html:`
     <p class="k r" style="--i:0">Your screen receipt</p>
     <div class="slot"><div class="rcpt">
-      <h3>${A.toUpperCase()} STORE</h3><p class="c">Open 24/7 · 365 days<br>Cashier: the algorithm<br>Rate: €13.00 per hour</p><hr>
-      ${d.cats.slice(0,6).map(c=>`<div class="li"><span>${esc(c.n)}</span><span class="hq">${nf(c.h)} h</span><span>€${nf(c.h*13)}</span></div>`).join('')}
+      <h3>${(GEN?'your phone':AC).toUpperCase()} STORE</h3><p class="c">Open 24/7 · 365 days<br>Cashier: the algorithm</p><hr>
+      ${d.cats.slice(0,6).map(c=>`<div class="li"><span>${esc(c.n)}<br>${nf(c.h)} h × €13.00</span><span>€${nf(c.h*13)}</span></div>`).join('')}
       <hr><div class="li t"><span>TOTAL*</span><span>€${nf((d.top-d.useful.h)*13)}</span></div>
       <div class="li"><span>Paid with</span><span>your attention</span></div>
       <div class="li"><span>Change</span><span>0 min</span></div><hr>
-      <p class="c">*if time were money<br>Thank you for scrolling!<br>See you tomorrow, 07:12</p><div class="bc"></div>
+      <p class="c">*if time were money, at €13 an hour:<br>about what a student job pays<br>Thank you for scrolling!<br>See you tomorrow, 07:12</p><div class="bc"></div>
     </div></div>`});
   {
   const PERS={Instagram:['The 1 AM Archaeologist','You don\'t scroll. You excavate. Somewhere tonight, a 2019 holiday photo is one accidental like away from disaster.','Finding anyone\'s profile from 2016'],
@@ -650,6 +695,9 @@ function build(d){
     Snapchat:['The Streak Keeper',`${d.streaks} fires, zero days off. Your friendships run on a 24-hour timer.`,'Sending a photo of the ceiling with confidence'],
     X:['The Comment Section Gladiator','You rarely post. You have read every argument, all the way to the bottom.','Predicting the replies before you open them'],
     Reddit:['The Thread Diver','You read 400 comments to find the one that agrees with you.','Knowing a little about absolutely everything'],
+    WhatsApp:['The Seen-Zone Champion','You read every message within a minute. You reply within a week.','Reading a chat without turning the ticks blue'],
+    Streaming:['The Next-Episode Negotiator','"Just one more." You said it at 23:00. And at midnight. And at 01:00.','Finishing a season in one weekend'],
+    Gaming:['The One-More-Match Player','You said "last one" eleven times tonight.','Hearing the loading music in your sleep'],
     Other:['The App Hopper','Five apps in two minutes, then back to the first one. Nothing new there either.','Finding your way to the home screen with your eyes closed']};
   const ALT={Instagram:['The Professional Lurker','You have watched 600 stories this month and posted none. Respect.','Watching a story without being seen'],
     TikTok:['The Algorithm Whisperer','Your For You page knows you better than your friends do. You trained it well.','Getting the exact video you didn\'t know you needed'],
@@ -657,6 +705,9 @@ function build(d){
     Snapchat:['The Story Speedrunner','You tap through stories faster than anyone can post them.','Knowing every friend\'s weekend by Monday morning'],
     X:['The Silent Refresher','Nothing new happened. You checked anyway, about every four minutes.','Being first to know, and first to forget'],
     Reddit:['The Professional Lurker','You have read everything and upvoted almost nothing.','Finding the one thread that answers your exact question'],
+    WhatsApp:['The Group Chat Lurker','300 unread in the class chat. You read them all, said nothing.','Catching up on a whole evening in one scroll'],
+    Streaming:['The Menu Scroller','Twenty minutes choosing. Then you watch a trailer and go to bed.','Knowing every thumbnail by heart'],
+    Gaming:['The Daily Login Loyalist','You open the game every day for a reward you never use.','Never missing a daily bonus'],
     Other:['The Pocket Checker','You check your phone the way some people check the stove. Three times, just to be sure.','Feeling a buzz that never happened']};
   const MORE={
     Instagram:[['The Highlight Reel Critic','You have rated 4,000 holidays, 300 brunches and one engagement. None of them were yours.','Spotting a filter from across the room'],
@@ -677,6 +728,12 @@ function build(d){
     Reddit:[['The Rabbit Hole Historian','You started on a recipe and ended on the history of medieval bread laws.','Opening twelve tabs from one comment'],
       ['The Advice Thread Judge','You have decided who is wrong in 300 strangers\' arguments. You are usually right.','Reaching a verdict in under a minute'],
       ['The Front Page Regular','If it happened on the internet today, you saw it before lunch.','Knowing every meme\'s origin story']],
+    WhatsApp:[['The Voice Note Novelist','Your voice notes have chapters.','Recording seven minutes about nothing'],
+      ['The Last-Seen Detective','You know when everyone was last online, and what it means.','Noticing who is typing']],
+    Streaming:[['The Comfort Rewatcher','You have seen the same sitcom eight times. You still laugh at the same joke.','Quoting episodes word for word'],
+      ['The Two-Screen Watcher','The show is on. The phone is out. You will rewind it later.','Scrolling straight through the plot twist']],
+    Gaming:[['The Loading Screen Scroller','While the game loads, the phone scrolls. Two screens, zero rest.','Waiting without ever waiting'],
+      ['The Patch Notes Scholar','You know every update by heart. You never finished the main story.','Explaining the meta to anyone who asks']],
     Other:[['The Home Screen Wanderer','You unlock, swipe twice, and forget why you came.','Opening an app and closing it in one move'],
       ['The Group Chat Archivist','312 unread messages in four chats. You will catch up. One day.','Muting a chat without leaving it']]
   };
@@ -735,7 +792,7 @@ function build(d){
         <p class="sk r" style="--i:0">${N}'s 2026, unwrapped</p>
         <div class="smega r" style="--i:1">${nf(d.year)} h</div>
         <p class="sk r" style="--i:2">on the phone this year</p>
-        <dl class="r" style="--i:3"><dt>${GEN?'Feeds and apps':'Top app'}</dt><dd>${GEN?'':A+' · '}${nf(d.top)} h</dd><dt>Mostly</dt><dd>${esc(big)}</dd><dt>Status</dt><dd>It's complicated</dd><dt>Peak</dt><dd>${d.day}s, ${d.peak}</dd></dl>
+        <dl class="r" style="--i:3"><dt>${GEN?'Feeds and apps':'Top app'}</dt><dd>${GEN?'':AC+' · '}${nf(d.top)} h</dd><dt>Mostly</dt><dd>${esc(big)}</dd><dt>Status</dt><dd>It's complicated</dd><dt>Peak</dt><dd>${d.day}s, ${d.peak}</dd></dl>
         ${KIOSK?`<div class="jc r" style="--i:4"><div class="q" id="qr3"></div><div><b>Want your own year?</b><span id="nxt">Scan to join the line.</span></div></div>`:''}<div class="facts r" style="--i:4"${KIOSK?' hidden':''}>
           <button type="button" class="pri" id="replay">Watch again</button>
           <button type="button" id="next">Start over</button>
@@ -856,7 +913,7 @@ function reelDraw(el,t,items,noun){
     }
   }
   const n=Math.max(1,Math.round(Math.pow(items,e)));el.querySelector('#rwn').textContent=nf(n);
-  el.querySelector('#rwl').textContent=n===1?noun.replace(/s\b.*$/,'')+'.':noun+'.';
+  el.querySelector('#rwl').textContent=n===1?(noun==='matches'?'match':noun.replace(/s\b.*$/,''))+'.':noun+'.';
   el.querySelector('#rwp').style.opacity=p>=1?1:0;
 }
 function countUp(el){
@@ -965,7 +1022,7 @@ const DEMO=['Alex','Mia','Noah','Lea','Ben','Sofia','Elias','Hannah','Jakob','Em
 function startDemo(){
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   demo=true;playing=null;ending=false;
-  st.name=pick(DEMO);st.h=Math.round((2+Math.random()*6)*4)/4;st.app=pick(Object.keys(APPS).filter(a=>a!=='Other'));
+  st.name=pick(DEMO);st.h=Math.round((2+Math.random()*6)*4)/4;st.app=pick(Object.keys(APPS).filter(a=>a!=='Other'&&a!=='X'));
   st.books=Math.floor(Math.random()*9);st.feel=pick(['yes','some','no',null]);st.v='B';
   open();
 }
