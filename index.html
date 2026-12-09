@@ -307,7 +307,7 @@ canvas#topo{transition:opacity .3s}
 .dl b:last-child{right:0}
 .dfin{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
 .slide.done .dfin{opacity:1;transform:none}
-.dphn{height:min(64vh,680px)}
+.dphn{height:min(58vh,640px,calc(100vh - 330px));align-self:start}
 .dphn .phn{background:linear-gradient(140deg,#25252c 0%,#0b0b0d 45%,#16161b 100%)}
 .dphn .phn .nt{background:#000}
 .dphn .scr{position:absolute;inset:0;opacity:0;transition:opacity .12s;background:linear-gradient(180deg,var(--c,#ff3d8b),#0b0b0d 140%);overflow:hidden;padding:16% 9% 0;display:flex;flex-direction:column;gap:5%}
@@ -379,7 +379,6 @@ canvas#topo{transition:opacity .3s}
 .facts[hidden]{display:none!important}
 .kiosk .hint{display:none!important}
 .board li.empty{display:block}
-.kiosk .slide.ctr .src{max-width:min(720px,calc(100vw - 800px))!important;margin-left:auto;margin-right:auto}
 .board li.pin{position:sticky;z-index:2;background:#141417}
 .board li.pin.me{background:var(--lime)}
 .board li.pinlast{box-shadow:0 10px 12px -8px #000c;border-bottom:1.5px solid #3a3a40}
@@ -563,7 +562,7 @@ function build(d){
   /* sessions follow the average student's day, 07:00 to 01:00: minutes of screen per hour, read off Fig. 3a of
      Scientific Reports 16:24404 (2026), 100 NUS undergraduates tracked for about a week */
   const T0=1300,TD=8000,DAY=1080,CURVE=[5,10,12,13,15,15,15,14,14,14,15,15,15,16,16,17,17,16],MG=32,tot=Math.min(DAY-60,st.h*60);
-  let n=Math.max(2,Math.min(12,Math.round(st.h*2),Math.floor(tot/40)));while(n>2&&DAY-tot<(n+1)*MG)n--;
+  let n=st.h<1?1:Math.max(2,Math.min(12,Math.round(st.h*2),Math.floor(tot/40)));while(n>2&&DAY-tot<(n+1)*MG)n--;if(n>1&&tot/n<30)n=Math.max(1,Math.floor(tot/30));
   const csum=CURVE.reduce((a,b)=>a+b,0),q=u=>{let a=u*csum;for(let h=0;h<CURVE.length;h++){if(a<=CURVE[h])return (h+a/CURVE[h])*60;a-=CURVE[h]}return DAY};
   const lw=Array.from({length:n},()=>.75+d.rnd()*.5),lsum=lw.reduce((a,b)=>a+b,0);
   const SES=[];{let prev=-MG;for(let i=0;i<n;i++){const len=tot*lw[i]/lsum,c=q(Math.min(.98,Math.max(.02,(i+.25+d.rnd()*.5)/n)));const a=Math.max(c-len/2,prev+MG);SES.push([a,a+len]);prev=a+len}
@@ -572,7 +571,7 @@ function build(d){
   const SC=['#ff3d8b','#2b4bff','#c8f03c','#ff6a2b','#b7a4ff','#ffd84a'];
   const hm=m=>{const x=Math.round(420+m),H=Math.floor(x/60)%24,M=x%60;return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')};
   const segs=SES.map((q,i)=>`<i style="left:${(q[0]/DAY*100).toFixed(2)}%;--c:${SC[i%SC.length]}"></i>`).join('');
-  const pct=Math.round(st.h/16*100);
+  const pct=Math.round(st.h/18*100);
   S.push({v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.35,lt:1,dur:T0+TD+7500,skip:T0+TD+600,
     enter(el){el.classList.remove('done');el.dataset.k='-1';el.querySelectorAll('.dl i').forEach(e=>e.style.width='0')},
     anim(el,t){
@@ -587,9 +586,8 @@ function build(d){
         <div class="dclock">07:00</div>
         <p class="dlab">Screen on: <b class="dlit">0 min</b></p>
         <div class="dl"><b>07:00</b>${segs}<b>01:00</b></div>
-        <div class="dfin"><h2 class="h">${fmt(st.h)} of your 16 waking hours. Every day.</h2>
-          <p class="p">That's ${pct}% of your waking life, and ${nf(d.year)} hours this year.</p>
-          <p class="src">Your sessions follow the average student's day: a quarter of every hour from noon to midnight, peaking 22:00 to 00:00. 100 students tracked for a week, Scientific Reports 2026.</p></div>
+        <div class="dfin"><h2 class="h">${fmt(st.h)} of your 18 waking hours.</h2>
+          <p class="src">Spread like the average student's day. Scientific Reports, 2026.</p></div>
       </div>
       <div class="dphn"><div class="phn"><b class="nt"></b><div class="scr"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
     </div>`});}
