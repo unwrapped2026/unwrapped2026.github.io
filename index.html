@@ -296,6 +296,13 @@ canvas#topo{transition:opacity .3s}
 @keyframes fillc{0%{background:#26262b;transform:scale(1)}50%{transform:scale(1.25)}100%{background:var(--lime);transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.slide.on .ects i.on{animation:none;background:var(--lime)}}
 @keyframes pop{from{transform:scale(0);opacity:0}}
+/* ---------- years of your life ---------- */
+.life{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;width:min(100%,760px);margin:22px 0 14px}
+.life .lr{display:grid;grid-template-rows:repeat(6,1fr);gap:clamp(4px,.5vw,8px);font-weight:800;font-size:clamp(13px,1vw,17px);align-items:center}
+.life .lg{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.5vw,8px)}
+.life .lg i{aspect-ratio:1;border-radius:5px;background:#0b0b0d22}
+.slide.on .life .lg i.on{animation:fillw .4s var(--ease) both;animation-delay:calc(var(--k) + 1.8s)}
+@media(prefers-reduced-motion:reduce){.slide.on .life .lg i.on{animation:none;background:#0b0b0d}}
 /* ---------- the phone fills up ---------- */
 .eat{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6vw;align-items:center;width:100%;max-width:none!important}
 .eatt{max-width:720px}
@@ -325,6 +332,7 @@ canvas#topo{transition:opacity .3s}
 @media(prefers-reduced-motion:reduce){.slide.on .wk i.ph{animation:none;background:#0b0b0d}.slide.on .wk i.ap{animation:none;background:#f4f1ea}}
 /* ---------- books vs reels ---------- */
 .zcap{opacity:0;transition:opacity .8s 1.4s}
+.books.zo .cols{transition:transform 2.2s cubic-bezier(.6,0,.2,1)}
 .books.zo .zcap{opacity:1}
 .books.zo .tower b,.books.zo .stack{transform:scale(var(--zs,1));transform-origin:50% 100%;transition:height 0s,transform 2.2s cubic-bezier(.6,0,.2,1)}
 .bvr{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:end;width:100%;max-width:none!important}
@@ -519,26 +527,24 @@ function calc(){
 
 /* ---------- slides ---------- */
 function build(d){
+  const fmt=h=>{const t=Math.round(h*60),H=Math.floor(t/60),M=t%60;return H?(M?`${H} h ${M} min`:`${H} h`):`${M} min`};
   const GEN=st.app==='Other',CAT=st.app==='Gaming'||st.app==='Streaming',N=esc(st.name||'you'),A=GEN?'your phone':CAT?st.app.toLowerCase():esc(st.app),AC=GEN?'Your phone':esc(st.app),P=d.P;
   const S=[];
   S.push({auto:1,min:7500,v:'AB',bg:'#0b0b0d',ink:'#b7a4ff',glow:1,scene:{hor:.68,amp:.22,sun:'#b7a4ff'},html:`
     <p class="k r" style="--i:0">Hey ${N}</p>
-    <h2 class="h r" style="--i:1">What a year. Every day, you picked up your phone</h2>
-    <div class="mega l r" style="--i:2" data-count="${Math.round(d.pick)}">0</div>
-    <h2 class="h r" style="--i:3">times.</h2>
-    <p class="p r" style="--i:4">That's about once every ${Math.max(1,Math.round(16*60/d.pick))} minutes you were awake. Let's see where all that time went.</p>`});
-  {const pct=d.year/(365*16)*100,apct=pct*d.top/d.year,wks=Math.round(d.year/16/7);
-  S.push({auto:1,min:11000,v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.35,lt:1,html:`
-    <div class="eat" style="--p:${Math.min(100,pct).toFixed(1)}%;--a:${Math.min(100,apct).toFixed(1)}%">
-      <div class="eatt">
-        <p class="k r" style="--i:0">Your year on the phone</p>
-        <div class="mega l r" style="--i:1" data-count="${Math.round(pct)}" data-suf="%">0</div>
-        <h2 class="h r" style="--i:2">of every hour you were awake went into this screen.</h2>
-        <p class="p r" style="--i:3">${nf(d.year)} hours. That's ${wks} full weeks, from waking up to going to bed. ${GEN?'Feeds and apps':AC} alone took ${Math.round(apct)}%.</p>
-      </div>
-      <div class="eatp r" style="--i:1"><div class="phn"><i class="lq"></i><i class="la"></i><b class="nt"></b></div>
-        <span class="tk tp">${Math.round(pct)}% · all of it</span><span class="tk ta">${Math.round(apct)}% · ${GEN?'feeds and apps':A}</span><span class="tk t0">100% · awake</span></div>
-    </div>`});}
+    <h2 class="h r" style="--i:1">You told us you spend</h2>
+    <div class="mega l r" style="--i:2">${fmt(st.h).replace(' min','m').replace(' h','h')}</div>
+    <h2 class="h r" style="--i:3">a day on your phone.</h2>
+    <p class="p r" style="--i:4">That's about ${Math.round(d.pick)} pick-ups a day. Let's see where all that time went.</p>`});
+  {const LIFE=60,yrs=st.h/16*LIFE,ny=Math.min(LIFE,Math.round(yrs)),pct=Math.round(st.h/16*100);
+  const cells=Array.from({length:LIFE},(_,i)=>`<i class="${i<ny?'on':''}" style="--k:${i*70}ms"></i>`).join('');
+  const rows=Array.from({length:6},(_,r)=>`<span>${20+r*10}s</span>`).join('');
+  S.push({auto:1,min:10000,v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.35,lt:1,html:`
+    <p class="k r" style="--i:0">At this pace</p>
+    <div class="mega l r" style="--i:1" data-count="${ny}" data-suf=" years">0</div>
+    <h2 class="h r" style="--i:2">of the next ${LIFE} go to your phone.</h2>
+    <div class="life r" style="--i:3"><div class="lr">${rows}</div><div class="lg">${cells}</div></div>
+    <p class="src r" style="--i:4">${fmt(st.h)} is ${pct}% of a 16-hour waking day. One square is one year, counting only the hours you're awake.</p>`});}
   {const ects=Math.min(180,Math.round(d.year/25)),sem=(ects/30);
   const cells=Array.from({length:180},(_,i)=>`<i class="${i<ects?'on':''}" style="--k:${(i*14).toFixed(0)}ms"></i>`).join('');
   S.push({auto:1,min:9000,v:'AB',bg:'#0b0b0d',ink:'#c8f03c',ta:.22,html:`
@@ -546,15 +552,14 @@ function build(d){
     <h2 class="h r" style="--i:1">All that time adds up to ${sem<1.05&&sem>.9?'almost a full semester':sem.toFixed(1).replace('.0','')+' semester'+(sem>=1.05||sem<.95?'s':'')} of study. A whole bachelor's is six.</h2>
     <div class="ects r" style="--i:2">${cells}</div>
     <p class="src r" style="--i:3">Each square is one ECTS, about 25 hours of work. Each row is a semester, all six rows a bachelor's degree.</p>`});}
-  {const fmt=h=>{const t=Math.round(h*60),H=Math.floor(t/60),M=t%60;return H?(M?`${H} h ${M} min`:`${H} h`):`${M} min`};
+  {
   const SLEEP=6.5,STUDY=60*25/365,mx=Math.max(st.h,SLEEP),ht=h=>.08+1.0*h/mx;
   const pkM=[[.313,.45,ht(st.h),.0025],[.5,.45,ht(STUDY),.0025],[.687,.45,ht(SLEEP),.0025]],pkD=[[.587,.45,ht(st.h),.0025],[.675,.45,ht(STUDY),.0025],[.762,.45,ht(SLEEP),.0025]];
   const head=st.h>=SLEEP?'Your screen time is taller than your sleep.':st.h>=STUDY?'Your screen time is taller than a full-time degree.':st.h>=STUDY*.6?'Your screen time is nearly a full-time degree.':'Your screens, your studies and your sleep.';
   S.push({auto:1,min:10000,dark:1,v:'AB',bg:'#0b0b0d',ink:'#ff6a2b',scene:{hor:.5,amp:.42,sun:'#ff6a2b',map:1,sx:.8,peaks:pkM,peaksD:pkD},html:`
     <p class="k r" style="--i:0">Your day, as mountains</p>
     <h2 class="h r" style="--i:1">${head}</h2>
-    <p class="p r" style="--i:2">The taller the mountain, the more hours a day. You spend ${fmt(st.h)} on screens. A full-time degree takes about ${fmt(STUDY)} a day, and students sleep about ${fmt(SLEEP)}.</p>
-    <p class="src r" style="--i:3">Study: 60 ECTS a year at 25 hours each, spread over 365 days. Sleep: first-year students average 6.5 hours a night (Carnegie Mellon, 2023).</p>
+    <p class="src r" style="--i:2">Hours per day. Studying: a full-time degree, 60 ECTS a year. Sleep: student average (Carnegie Mellon, 2023).</p>
     <div class="pk" data-pk="0" style="color:var(--pink)"><span class="r" style="--i:3">Your screens<br>${fmt(st.h)}</span></div>
     <div class="pk" data-pk="1" style="color:var(--lime)"><span class="r" style="--i:4">Studying<br>${fmt(STUDY)}</span></div>
     <div class="pk" data-pk="2" style="color:var(--lil)"><span class="r" style="--i:5">Sleep<br>${fmt(SLEEP)}</span></div>`});}
@@ -666,9 +671,11 @@ function build(d){
     :nb===0?`Not a reading year. In the time one book takes, you ${P.verb||'watched'} about ${nf(perBook)} ${P.noun}.`
     :`For every hour with a book, you spent ${ratio>=10?Math.round(ratio):ratio.toFixed(1)} hours on ${A}.`;
   S.push({auto:1,min:16000,dark:1,v:'B',bg:'#0b0b0d',ink:'#2a2a30',ta:.2,books:1,
-    enter(el){el.classList.remove('zo');const t=el.querySelector('.tower b');const hh=el.querySelector('.stack').offsetHeight||40,th=Math.min(el.clientHeight*6,Math.max(hh,12)*ratio);t.style.setProperty('--h',th+'px');
+    enter(el){el.classList.remove('zo');el.querySelector('.cols').style.transform='';const t=el.querySelector('.tower b');const hh=el.querySelector('.stack').offsetHeight||40,th=Math.min(el.clientHeight*4,Math.max(hh,12)*ratio);t.style.setProperty('--h',th+'px');
       const room=el.querySelector('.tower').clientHeight-8;el.style.setProperty('--zs',Math.min(1,room/th).toFixed(4))},
-    anim(el,t){if(t>9600&&!el.classList.contains('zo'))el.classList.add('zo')},html:`
+    anim(el,t){const cols=el.querySelector('.cols');if(t>9600){if(!el.classList.contains('zo')){el.classList.add('zo');cols.style.transform=''}return}
+      /* the camera follows the top of the tower up, so the books slide out at the bottom */
+      const b=el.querySelector('.tower b'),room=el.querySelector('.tower').clientHeight-8,hh=b.getBoundingClientRect().height;cols.style.transform=`translateY(${Math.max(0,hh-room).toFixed(1)}px)`},html:`
     <div class="bvr">
       <div class="bvt"><p class="k r" style="--i:0">${known?`You read ${nb} book${nb===1?'':'s'} this year`:'Books vs. '+esc(P.noun)}</p>
         <h2 class="h r" style="--i:1">${line}</h2>
@@ -686,8 +693,9 @@ function build(d){
       <hr><div class="li t"><span>TOTAL*</span><span>€${nf((d.top-d.useful.h)*13)}</span></div>
       <div class="li"><span>Paid with</span><span>your attention</span></div>
       <div class="li"><span>Change</span><span>0 min</span></div><hr>
-      <p class="c">*if time were money, at €13 an hour:<br>about what a student job pays<br>Thank you for scrolling!<br>See you tomorrow, 07:12</p><div class="bc"></div>
-    </div></div>`});
+      <p class="c">*if time were money<br>Thank you for scrolling!<br>See you tomorrow, 07:12</p><div class="bc"></div>
+    </div></div>
+    <p class="src r" style="--i:2;margin-top:10px">*€13 an hour, about what a student job pays.</p>`});
   {
   const PERS={Instagram:['The 1 AM Archaeologist','You don\'t scroll. You excavate. Somewhere tonight, a 2019 holiday photo is one accidental like away from disaster.','Finding anyone\'s profile from 2016'],
     TikTok:['The Infinite Swiper','Your thumb has never met a video it couldn\'t skip in under two seconds.','Spotting the one funny video in a sea of 400'],
