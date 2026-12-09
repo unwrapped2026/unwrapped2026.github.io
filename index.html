@@ -532,10 +532,10 @@ function build(d){
   const S=[];
   S.push({auto:1,min:7500,v:'AB',bg:'#0b0b0d',ink:'#b7a4ff',glow:1,scene:{hor:.68,amp:.22,sun:'#b7a4ff'},html:`
     <p class="k r" style="--i:0">Hey ${N}</p>
-    <h2 class="h r" style="--i:1">You told us you spend</h2>
+    <h2 class="h r" style="--i:1">You spent</h2>
     <div class="mega l r" style="--i:2">${fmt(st.h).replace(' min','m').replace(' h','h')}</div>
     <h2 class="h r" style="--i:3">a day on your phone.</h2>
-    <p class="p r" style="--i:4">That's about ${Math.round(d.pick)} pick-ups a day. Let's see where all that time went.</p>`});
+    <p class="p r" style="--i:4">That's ${nf(d.year)} hours this year, and about ${Math.round(d.pick)} pick-ups a day. Let's see where all that time went.</p>`});
   {const LIFE=60,yrs=st.h/16*LIFE,ny=Math.min(LIFE,Math.round(yrs)),pct=Math.round(st.h/16*100);
   const cells=Array.from({length:LIFE},(_,i)=>`<i class="${i<ny?'on':''}" style="--k:${i*70}ms"></i>`).join('');
   const rows=Array.from({length:6},(_,r)=>`<span>${20+r*10}s</span>`).join('');
@@ -678,8 +678,7 @@ function build(d){
       const b=el.querySelector('.tower b'),room=el.querySelector('.tower').clientHeight-8,hh=b.getBoundingClientRect().height;cols.style.transform=`translateY(${Math.max(0,hh-room).toFixed(1)}px)`},html:`
     <div class="bvr">
       <div class="bvt"><p class="k r" style="--i:0">${known?`You read ${nb} book${nb===1?'':'s'} this year`:'Books vs. '+esc(P.noun)}</p>
-        <h2 class="h r" style="--i:1">${line}</h2>
-        <p class="p zcap">Zoomed all the way out: ${nf(bookH)} hours with books, ${nf(d.top)} hours on ${A}.</p></div>
+        <h2 class="h r" style="--i:1">${line}</h2></div>
       <div class="cols">
         <div class="col"><div class="stack">${spines||'<span class="none">no books yet</span>'}</div><p class="cl"><b>Books</b><span>${nf(bookH)} h</span></p></div>
         <div class="col"><div class="tower"><b></b></div><p class="cl"><b>${GEN?'Phone':AC}</b><span>${nf(d.top)} h</span></p></div>
@@ -859,9 +858,9 @@ function fit(sl){
   const big=[...sl.querySelectorAll('.mega,.tall,.heart,.eq b,.h,.pname')];
   const hfit=()=>big.forEach(e=>{e.style.fontSize='';if(e.scrollWidth>e.clientWidth+1){const f=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(f*e.clientWidth/e.scrollWidth*.96)+'px'}});
   const slot=sl.querySelector('.slot');
-  const over=()=>sl.scrollHeight>sl.clientHeight+1||(slot&&slot.firstElementChild.offsetHeight>slot.clientHeight);
+  const over=()=>sl.scrollHeight>sl.clientHeight+1||(slot&&slot.firstElementChild.offsetHeight>slot.clientHeight-16);
   hfit();
-  let fs=1;while(!sl.classList.contains('last')&&over()&&fs>.6){fs-=.05;sl.style.setProperty('--fs',fs.toFixed(2));hfit()}
+  let fs=1;while(!sl.classList.contains('last')&&over()&&fs>(slot?.35:.6)){fs-=.05;sl.style.setProperty('--fs',fs.toFixed(2));hfit()}
 }
 function go(i){
   if(i<0)i=0;if(i>=S.length){return}
