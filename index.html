@@ -307,7 +307,7 @@ canvas#topo{transition:opacity .3s}
 .dl b:last-child{right:0}
 .dfin{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
 .slide.done .dfin{opacity:1;transform:none}
-.dphn{height:min(58vh,640px,calc(100vh - 330px));align-self:start}
+.dphn{height:60vh}
 .dphn .phn{background:linear-gradient(140deg,#25252c 0%,#0b0b0d 45%,#16161b 100%)}
 .dphn .phn .nt{background:#000}
 .dphn .scr{position:absolute;inset:0;opacity:0;transition:opacity .12s;background:linear-gradient(180deg,var(--c,#ff3d8b),#0b0b0d 140%);overflow:hidden;padding:16% 9% 0;display:flex;flex-direction:column;gap:5%}
@@ -573,7 +573,7 @@ function build(d){
   const segs=SES.map((q,i)=>`<i style="left:${(q[0]/DAY*100).toFixed(2)}%;--c:${SC[i%SC.length]}"></i>`).join('');
   const pct=Math.round(st.h/18*100);
   S.push({v:'AB',bg:'#ff3d8b',ink:'#0b0b0d',ta:.35,lt:1,dur:T0+TD+7500,skip:T0+TD+600,
-    enter(el){el.classList.remove('done');el.dataset.k='-1';el.querySelectorAll('.dl i').forEach(e=>e.style.width='0')},
+    enter(el){el.classList.remove('done');el.dataset.k='-1';el.querySelector('.dphn').style.height=el.querySelector('.ddt').offsetHeight+'px';el.querySelectorAll('.dl i').forEach(e=>e.style.width='0')},
     anim(el,t){
       const p=Math.max(0,Math.min(1,(t-T0)/TD)),m=p*DAY,segEls=el.querySelectorAll('.dl i');
       let k=-1,lit=0;SES.forEach((q,i)=>{const w=Math.max(0,Math.min(m,q[1])-q[0]);lit+=w;segEls[i].style.width=(w/DAY*100).toFixed(2)+'%';if(m>=q[0]&&m<q[1]&&p<1)k=i});
@@ -598,17 +598,6 @@ function build(d){
     <h2 class="h r" style="--i:1">All that time adds up to ${sem<1.05&&sem>.9?'almost a full semester':sem.toFixed(1).replace('.0','')+' semester'+(sem>=1.05||sem<.95?'s':'')} of study. A whole bachelor's is six.</h2>
     <div class="ects r" style="--i:2">${cells}</div>
     <p class="src r" style="--i:3">Each square is one ECTS, about 25 hours of work. Each row is a semester, all six rows a bachelor's degree.</p>`});}
-  {
-  const SLEEP=6.5,STUDY=60*25/365,mx=Math.max(st.h,SLEEP),ht=h=>.08+1.0*h/mx;
-  const pkM=[[.313,.45,ht(st.h),.0025],[.5,.45,ht(STUDY),.0025],[.687,.45,ht(SLEEP),.0025]],pkD=[[.587,.45,ht(st.h),.0025],[.675,.45,ht(STUDY),.0025],[.762,.45,ht(SLEEP),.0025]];
-  const head=st.h>=SLEEP?'Your screen time is taller than your sleep.':st.h>=STUDY?'Your screen time is taller than a full-time degree.':st.h>=STUDY*.6?'Your screen time is nearly a full-time degree.':'Your screens, your studies and your sleep.';
-  S.push({auto:1,min:10000,dark:1,v:'AB',bg:'#0b0b0d',ink:'#ff6a2b',scene:{hor:.5,amp:.42,sun:'#ff6a2b',map:1,sx:.8,peaks:pkM,peaksD:pkD},html:`
-    <p class="k r" style="--i:0">Your day, as mountains</p>
-    <h2 class="h r" style="--i:1">${head}</h2>
-    <p class="src r" style="--i:2">Hours per day. Studying: a full-time degree, 60 ECTS a year. Sleep: student average (Carnegie Mellon, 2023).</p>
-    <div class="pk" data-pk="0" style="color:var(--pink)"><span class="r" style="--i:3">Your screens<br>${fmt(st.h)}</span></div>
-    <div class="pk" data-pk="1" style="color:var(--lime)"><span class="r" style="--i:4">Studying<br>${fmt(STUDY)}</span></div>
-    <div class="pk" data-pk="2" style="color:var(--lil)"><span class="r" style="--i:5">Sleep<br>${fmt(SLEEP)}</span></div>`});}
   const CONF=[['✦','#ff3d8b',12,18,44],['♥','#ff7a2b',70,10,36],['★','#ffd84a',40,55,52],['✦','#2b4bff',82,62,28],['♥','#ff3d8b',22,78,30],['✸','#ff7a2b',60,35,24],['★','#b7a4ff',8,50,26]].map((c,i)=>`<i style="left:${c[2]}%;top:${c[3]}%;color:${c[1]};font-size:${c[4]}px;--d:${i*.7}">${c[0]}</i>`).join('');
   const pair=(o)=>S.push({ctr:1,v:'B',pair:1,auto:1,bg:'#fff0f5',ink:'#ff3d8b',ta:.28,lt:1,real:{bg:'#0b0b0d',ink:'#ff3d8b',ta:.22,dark:1},html:`
     <div class="lay pr"><p class="k r" style="--i:0">${o.pk}</p><h2 class="h r" style="--i:1">${o.ph}</h2><div class="mega l r" style="--i:2" data-count="${o.pn}">0</div><h2 class="h r" style="--i:3">${o.pe}</h2><div class="sticker r" style="--i:4">${o.st}</div><div class="conf r" style="--i:5">${CONF}</div>${o.ps?`<p class="src r" style="--i:5;opacity:.75">${o.ps}</p>`:''}</div>
