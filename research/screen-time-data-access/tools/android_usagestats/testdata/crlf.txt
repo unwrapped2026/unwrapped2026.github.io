@@ -1,0 +1,5 @@
+file=1796598000000
+  beginTime=1796598000000 endTime=1796684400000 
+    events
+      time=1796626800000 type=SCREEN_INTERACTIVE package=android flags=0x0 
+      time=1796627800000 type=SCREEN_NON_INTERACTIVE package=android flags=0x0 

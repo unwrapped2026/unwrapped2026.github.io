@@ -1,0 +1,21 @@
+image                               truth    tess_raw_psm3  tess_pre2_psm11  vision_acc_corr      vision_fast
+android_de_dark.png                   238              238              238              238              238
+android_de_dark__cam_bad.jpg          238             None             None             None             None
+android_de_dark__cam_good.jpg         238             None             None              238             None
+android_de_dark__jpeg.jpg             238              238              238              238              238
+android_en_light.png                  238              238              238              238              238
+ios_de_dark_abbr.png                  255               15               15             None             None
+ios_de_dark_abbr__cam_bad.jpg         255             None             None             None             None
+ios_de_dark_abbr__cam_good.jpg        255             None             None              255             None
+ios_de_dark_abbr__jpeg.jpg            255              255               15              255             None
+ios_de_light_short.png                255              255              255              255             None
+ios_de_light_short__jpeg.jpg          255              255              255              255             None
+ios_en_dark.png                       255              255              255              255              255
+ios_en_light.png                      255              255              255              255              255
+ios_en_light__cam_bad.jpg             255             None             None             None             None
+ios_en_light__cam_good.jpg            255             None             None              255             None
+ios_en_light__jpeg.jpg                255              255              255              255             None
+ios_de_dark_abbr_p2.png            pick/notif 87/112 tess_raw_psm3:87/112 tess_pre2_psm11:87/112 vision_acc_corr:87/112 vision_fast:87/112
+ios_de_light_short_p2.png          pick/notif 87/112 tess_raw_psm3:87/112 tess_pre2_psm11:8/112 vision_acc_corr:87/112 vision_fast:87/112
+ios_en_dark_p2.png                 pick/notif 87/112 tess_raw_psm3:87/112 tess_pre2_psm11:87/112 vision_acc_corr:87/112 vision_fast:87/112
+ios_en_light_p2.png                pick/notif 87/112 tess_raw_psm3:87/112 tess_pre2_psm11:8/112 vision_acc_corr:87/112 vision_fast:87/112

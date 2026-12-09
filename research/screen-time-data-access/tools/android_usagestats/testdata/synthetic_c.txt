@@ -1,0 +1,37 @@
+Flags:
+    android.app.usage.user_interaction_type_api: true
+user=0 
+  Last 24 hour events (beginTime=1796598000000 endTime=1796760000000 )
+    time=1796626800000 type=SCREEN_INTERACTIVE package=android flags=0x0
+    time=1796626802000 type=KEYGUARD_HIDDEN package=android flags=0x0
+    time=1796626803000 type=ACTIVITY_RESUMED package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity instanceId=7 taskRootPackage=com.google.android.apps.nexuslauncher taskRootClass=com.google.android.apps.nexuslauncher.Main flags=0x0
+    time=1796626805000 type=ACTIVITY_PAUSED package=com.google.android.apps.nexuslauncher class=com.google.android.apps.nexuslauncher.NexusLauncherActivity instanceId=7 taskRootPackage=com.google.android.apps.nexuslauncher taskRootClass=com.google.android.apps.nexuslauncher.Main flags=0x0
+    time=1796626805000 type=ACTIVITY_RESUMED package=com.whatsapp class=com.whatsapp.HomeActivity instanceId=11 taskRootPackage=com.whatsapp taskRootClass=com.whatsapp.Main flags=0x0
+    time=1796627100000 type=USER_INTERACTION package=com.whatsapp Bundle[{android.app.usage.extra.EVENT_CATEGORY=chat, android.app.usage.extra.EVENT_ACTION=send}]flags=0x0
+    time=1796627405000 type=ACTIVITY_PAUSED package=com.whatsapp class=com.whatsapp.HomeActivity instanceId=11 taskRootPackage=com.whatsapp taskRootClass=com.whatsapp.Main flags=0x0
+    time=1796627405000 type=ACTIVITY_RESUMED package=com.instagram.android class=com.instagram.android.MainActivity instanceId=12 taskRootPackage=com.instagram.android taskRootClass=com.instagram.android.Main flags=0x0
+    time=1796627406000 type=ACTIVITY_STOPPED package=com.whatsapp class=com.whatsapp.HomeActivity instanceId=11 taskRootPackage=com.whatsapp taskRootClass=com.whatsapp.Main flags=0x0
+    time=1796628605000 type=ACTIVITY_PAUSED package=com.instagram.android class=com.instagram.android.MainActivity instanceId=12 taskRootPackage=com.instagram.android taskRootClass=com.instagram.android.Main flags=0x0
+    time=1796628607000 type=SCREEN_NON_INTERACTIVE package=android flags=0x0
+    time=1796630400000 type=NOTIFICATION_INTERRUPTION package=com.whatsapp channelId=individual_chat_defaults_3 flags=0x0
+    time=1796630430000 type=NOTIFICATION_SEEN package=com.whatsapp flags=0x0
+    time=1796683800000 type=SCREEN_INTERACTIVE package=android flags=0x0
+    time=1796683801000 type=KEYGUARD_HIDDEN package=android flags=0x0
+    time=1796683805000 type=ACTIVITY_RESUMED package=com.google.android.youtube class=com.google.android.youtube.WatchWhileActivity instanceId=13 taskRootPackage=com.google.android.youtube taskRootClass=com.google.android.youtube.Main flags=0x0
+    time=1796684399000 type=END_OF_DAY package=com.google.android.youtube flags=0x0
+    time=1796684400000 type=ACTIVITY_RESUMED package=com.google.android.youtube instanceId=13 flags=0x0
+    time=1796685605000 type=ACTIVITY_PAUSED package=com.google.android.youtube class=com.google.android.youtube.WatchWhileActivity instanceId=13 taskRootPackage=com.google.android.youtube taskRootClass=com.google.android.youtube.Main flags=0x0
+    time=1796685610000 type=SCREEN_NON_INTERACTIVE package=android flags=0x0
+    time=1796709600000 type=NOTIFICATION_INTERRUPTION package=com.whatsapp channelId=individual_chat_defaults_3 flags=0x0
+    time=1796709601000 type=NOTIFICATION_INTERRUPTION package=com.instagram.android channelId=ig_direct flags=0x0
+    time=1796727600000 type=SCREEN_INTERACTIVE package=android flags=0x0
+    time=1796727601000 type=KEYGUARD_HIDDEN package=android flags=0x0
+    time=1796727602000 type=ACTIVITY_RESUMED package=com.whatsapp class=com.whatsapp.HomeActivity instanceId=21 taskRootPackage=com.whatsapp taskRootClass=com.whatsapp.Main flags=0x0
+    time=1796727722000 type=ACTIVITY_PAUSED package=com.whatsapp class=com.whatsapp.HomeActivity instanceId=21 taskRootPackage=com.whatsapp taskRootClass=com.whatsapp.Main flags=0x0
+    time=1796727722000 type=ACTIVITY_RESUMED package=com.instagram.android class=com.instagram.android.MainActivity instanceId=22 taskRootPackage=com.instagram.android taskRootClass=com.instagram.android.Main flags=0x0
+    time=1796727900000 type=DEVICE_SHUTDOWN package=android flags=0x0
+    time=1796727960000 type=DEVICE_STARTUP package=android flags=0x0
+  In-memory daily stats
+    beginTime=1796684400000 endTime=1796760000000 
+      packages
+        package=com.whatsapp totalTimeUsed=120000 lastTimeUsed=1 totalTimeVisible=1 lastTimeVisible=1 lastTimeComponentUsed=0 totalTimeFS=0 lastTimeFS=0 appLaunchCount=1 
