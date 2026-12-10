@@ -307,6 +307,7 @@ canvas#topo{transition:opacity .3s}
 .dl b:last-child{right:0}
 .dfin{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
 .slide.done .dfin{opacity:1;transform:none}
+.dsrc{position:absolute;left:0;bottom:3vh;padding:inherit;padding-top:0;padding-bottom:0;max-width:min(100%,calc(100vw - max(3vw,24px) - 330px));margin:0!important;opacity:0;transition:opacity .7s}.slide.done .dsrc{opacity:.8}
 .dphn{height:60vh}
 .dphn .phn{background:linear-gradient(140deg,#25252c 0%,#0b0b0d 45%,#16161b 100%)}
 .dphn .phn .nt{background:#000}
@@ -586,11 +587,11 @@ function build(d){
         <div class="dclock">07:00</div>
         <p class="dlab">Screen on: <b class="dlit">0 min</b></p>
         <div class="dl"><b>07:00</b>${segs}<b>01:00</b></div>
-        <div class="dfin"><h2 class="h">${fmt(st.h)} of your 18 waking hours.</h2>
-          <p class="src">Chen, M. et al. (2026). 24-h smartphone usage patterns in university students using high-granularity tracking. <i>Scientific Reports</i>, 16, 24404.</p></div>
+        <div class="dfin"><h2 class="h">${fmt(st.h)} of your 18 waking hours.</h2></div>
       </div>
       <div class="dphn"><div class="phn"><b class="nt"></b><div class="scr"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-    </div>`});}
+    </div>
+    <p class="src dsrc">Chen, M. et al. (2026). 24-h smartphone usage patterns in university students using high-granularity tracking. <i>Scientific Reports</i>, 16, 24404.</p>`});}
   {const ects=Math.min(180,Math.round(d.year/25)),sem=(ects/30);
   const cells=Array.from({length:180},(_,i)=>`<i class="${i<ects?'on':''}" style="--k:${(i*14).toFixed(0)}ms"></i>`).join('');
   S.push({auto:1,min:9000,v:'AB',bg:'#0b0b0d',ink:'#c8f03c',ta:.22,html:`
